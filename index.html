@@ -1,160 +1,1129 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Land Baron</title><script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script><style>
-:root{--bg:#102128;--panel:#1b3138;--line:#426064;--ink:#f1f6e8;--muted:#adbfbc;--accent:#c5f58d;--paper:#ebe9db;--dark:#193c32}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#30504d,var(--bg) 60%);color:var(--ink);font:15px system-ui,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;background:var(--accent);color:#193c32;border:0;border-radius:8px;padding:9px 13px;font-weight:750}button:disabled{opacity:.4;cursor:default}.ghost{background:#29434a;color:var(--ink);border:1px solid var(--line)}.danger{background:#b74e52;color:white}input,select{background:#12252b;color:var(--ink);border:1px solid var(--line);padding:9px;border-radius:7px;max-width:100%}input[type=checkbox]{accent-color:var(--accent)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 22px}.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:950;letter-spacing:-.8px}.logo b{display:grid;place-items:center;background:var(--accent);color:var(--dark);width:34px;height:34px;border-radius:9px}.muted{color:var(--muted)}.tag{font-size:12px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800;color:var(--muted)}.home{min-height:85vh;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;max-width:1100px;margin:auto;padding:28px}.hero h1{font-size:clamp(64px,9vw,120px);line-height:.85;letter-spacing:-.08em;margin:18px 0}.hero h1 em{color:var(--accent);font-style:normal}.hero p{font-size:18px;max-width:440px;line-height:1.5;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.panel h2,.panel h3{margin:0 0 12px}.form{display:grid;gap:10px}.form label{display:grid;gap:5px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row .grow{flex:1;min-width:0}.hidden{display:none!important}.layout{max-width:1530px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:14px;align-items:start}.board{width:min(100%,calc(100vh - 100px));aspect-ratio:1;margin:auto;display:grid;grid-template-columns:1.35fr repeat(9,1fr) 1.35fr;grid-template-rows:1.35fr repeat(9,1fr) 1.35fr;background:#55756c;gap:1px;border:2px solid #79a294;border-radius:11px;overflow:hidden;box-shadow:0 15px 50px #0005}.tile{background:var(--paper);border:0;border-radius:0;color:var(--dark);padding:4px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(7px,.88vw,12px);font-weight:800;line-height:1.02;min-width:0;overflow:hidden}.tile.prop{padding-top:14%}.tile.corner{background:#c6d4bf}.stripe{position:absolute;left:0;right:0;top:0;height:15%;background:var(--group)}.price{font-size:.9em;margin-top:4px;font-weight:650}.symbol{font-size:clamp(12px,1.8vw,22px);margin-bottom:4px}.owner{position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--owner)}.buildings{position:absolute;top:1px;right:2px;color:#102e28;background:#f8f7e8;border-radius:3px;font-size:9px;letter-spacing:-1px}.tokens{position:absolute;bottom:5px;left:1px;right:1px;display:flex;justify-content:center;flex-wrap:wrap;gap:1px}.token{display:grid;place-items:center;width:clamp(13px,1.6vw,22px);height:clamp(13px,1.6vw,22px);background:var(--c);border:1px solid white;border-radius:50%;font-size:clamp(8px,1vw,14px);box-shadow:0 2px 3px #0005;animation:hop .14s ease-out}@keyframes hop{from{transform:translateY(-5px) scale(.8)}to{transform:none}}.center{grid-area:2/2/11/11;background:radial-gradient(ellipse,#f2f3e7,#aac5b4);color:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4%;position:relative;overflow:hidden}.center .tag{color:#557b71}.wordmark{font-weight:950;font-size:clamp(29px,5.3vw,75px);letter-spacing:-.08em;line-height:1;margin:8px 0}.turn{background:var(--dark);color:white;padding:7px 13px;border-radius:30px;font-weight:800}.dice{display:flex;gap:10px;margin:14px}.die{background:white;color:var(--dark);font-size:clamp(34px,6vw,70px);line-height:1;width:clamp(34px,6vw,70px);border-radius:10px;box-shadow:0 5px 0 #85a699}.rolling .die{animation:shake .17s infinite alternate}@keyframes shake{to{transform:rotate(14deg) translateY(-5px)}}.center button{background:#214c3f;color:white;font-size:clamp(10px,1.2vw,14px);padding:8px 11px}.status{font-size:13px;font-weight:750;margin:10px 0;max-width:380px}.side{display:grid;gap:10px}.player{padding:10px;border:1px solid var(--line);border-radius:9px;margin:6px 0;background:#14262f}.player.current{border-color:var(--accent)}.player.out{opacity:.5}.swatch{width:13px;height:13px;display:inline-block;border-radius:50%;background:var(--c)}.cash{font-size:19px;color:#e8ffc6;font-weight:850;margin-left:auto}.deeds{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.deed{padding:3px 6px;font-size:11px;background:var(--group);color:#142a25;border-radius:4px}.deed.m{opacity:.5}.log{max-height:180px;overflow:auto;font-size:13px;line-height:1.45}.log div{border-bottom:1px solid var(--line);padding:5px 0}.notice{padding:10px;background:#61492b;color:#ffe7bd;border-radius:8px;margin:6px 0}.modalbg{position:fixed;inset:0;z-index:10;background:#051016c9;display:grid;place-items:center;padding:15px;backdrop-filter:blur(4px)}.modal{background:var(--panel);border:1px solid #6f8b89;border-radius:14px;padding:22px;width:min(650px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 12px}.modal table{width:100%;border-collapse:collapse}.modal td{padding:5px;border-bottom:1px solid var(--line)}.cols,.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols label{display:block;margin:7px 0}.trade{padding:9px;background:#10252b;border-radius:8px;margin:6px 0}.lobby{max-width:780px;margin:22px auto;padding:18px}.lobby .panel{margin:12px 0}.settings label{display:flex;align-items:center;gap:5px}.settings input[type=number]{width:100px}.tiny{font-size:12px}#error{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;max-width:92vw}@media(max-width:850px){.home{grid-template-columns:1fr;gap:15px}.layout{display:flex;flex-direction:column;padding:7px}.board,.side{width:100%}.tile{font-size:clamp(5px,1.45vw,9px)}.status{font-size:10px;margin:5px}.dice{margin:8px}.wordmark{font-size:8vw}.turn{font-size:11px}.center button{padding:5px 7px}.symbol{font-size:13px}.cols,.settings{grid-template-columns:1fr}header{padding:10px}}
-</style></head><body><header><div class="logo"><b>▥</b> LAND BARON</div><div id="top" class="row"></div></header>
-<main id="home" class="home"><section class="hero"><div class="tag">An online property trading game</div><h1>Own the<br><em>horizon.</em></h1><p>Build districts, negotiate deals and turn the city into your empire. Play with up to six rivals, online or around one screen.</p></section>
-<section class="panel form"><h2>Enter the city</h2><label>Your name<input id="name" maxlength="22" placeholder="Player name"></label><div class="row"><label class="grow">Token<select id="token"></select></label><label class="grow">Color<select id="color"></select></label></div><label><span><input id="local" type="checkbox"> Hot-seat / local mode</span></label><button onclick="createRoom()">Create game</button><label>Room code<input id="room" maxlength="6" placeholder="ABCD12" style="text-transform:uppercase"></label><button class="ghost" onclick="joinRoom()">Join game</button><label>Resume saved host game<select id="loadMode"><option value="online">Online room</option><option value="local">Hot-seat</option></select><input type="file" accept=".json,application/json" onchange="loadGame(this.files[0])"></label><p class="muted tiny">Online mode needs internet. Hot-seat works offline.</p></section></main>
-<main id="lobby" class="lobby hidden"></main><main id="game" class="layout hidden"><div id="board" class="board"></div><aside id="side" class="side"></aside></main><div id="modal" class="modalbg hidden"><section class="modal" id="modalbody" role="dialog" aria-modal="true"></section></div><div id="error" class="notice hidden" role="status"></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land Baron</title>
+<meta name="claude:search" content="Land Baron is a property-trading board game in the style of Monopoly, set in an original fictional city. Roll dice around a square board, buy streets, collect rent, build houses and hotels, bid in auctions and trade deeds. Play against computer opponents or pass one device between friends. Dark teal page with a cream, colour-coded board.">
+<script async src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<style>
+:root{--bg:#102128;--panel:#1b3138;--panel2:#14262f;--line:#426064;--ink:#f1f6e8;--muted:#adbfbc;--accent:#c5f58d;--paper:#ebe9db;--dark:#193c32;--good:#9ff59a;--bad:#ff9b8f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at top left,#30504d,var(--bg) 60%) fixed;color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;background:var(--accent);color:var(--dark);border:0;border-radius:8px;padding:9px 13px;font-weight:750;transition:filter .15s,transform .06s}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{background:#29434a;color:var(--ink);border:1px solid var(--line)}
+button.danger{background:#c0555a;color:#fff}
+button.small{padding:5px 9px;font-size:13px;border-radius:6px}
+button.big{font-size:18px;padding:13px 18px}
+input,select{background:#12252b;color:var(--ink);border:1px solid var(--line);padding:9px;border-radius:7px;max-width:100%}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;margin:0;flex:none}
+a{color:var(--accent)}
+kbd{background:#0d1d22;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px;font-family:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:950;letter-spacing:-.8px}
+.logo b{display:grid;place-items:center;background:var(--accent);color:var(--dark);width:32px;height:32px;border-radius:9px}
+#top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#top button{padding:6px 10px;font-size:13px}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:800;color:var(--muted)}
+.badge{font-size:11px;font-weight:700;background:#2b4a50;color:var(--ink);border-radius:20px;padding:1px 7px;vertical-align:middle;white-space:nowrap}
+.hidden{display:none!important}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
+.panel h2,.panel h3{margin:0 0 10px}
+.notice{padding:9px 11px;background:#61492b;color:#ffe7bd;border-radius:8px;margin:8px 0}
+/* home */
+.home{min-height:calc(100vh - 60px);display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;max-width:1100px;margin:auto;padding:28px}
+.hero h1{font-size:clamp(60px,8.5vw,116px);line-height:.86;letter-spacing:-.08em;margin:16px 0}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{font-size:18px;max-width:460px;line-height:1.5;color:var(--muted)}
+.feat{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:7px;color:var(--ink);font-weight:600}
+.form{display:grid;gap:11px}
+.form label{display:grid;gap:5px;font-weight:600;font-size:14px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.divider:before,.divider:after{content:'';flex:1;height:1px;background:var(--line)}
+.resume{display:flex;flex-direction:column;align-items:flex-start;width:100%;background:#f3d58a;text-align:left;font-size:16px}
+.resume span{font-size:12px;font-weight:600;opacity:.75}
+.form .filelink{display:inline-flex;font-weight:600;font-size:12px;cursor:pointer;color:var(--accent)}
+.filelink input{display:none}
+#room{text-transform:uppercase;letter-spacing:2px}
+/* lobby */
+.lobby{max-width:800px;margin:22px auto;padding:0 16px 30px}
+.lobby .panel{margin:12px 0}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.settings label{display:flex;align-items:center;gap:8px}
+.settings input[type=number]{width:110px}
+.code{font-family:ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--accent)}
+.bigtoken{font-size:24px}
+.addrow{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+/* game layout */
+.layout{max-width:1580px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px;padding:14px;align-items:start}
+.board{width:min(100%,calc(100vh - 92px));min-width:280px;aspect-ratio:1;margin:auto;display:grid;grid-template-columns:1.4fr repeat(9,1fr) 1.4fr;grid-template-rows:1.4fr repeat(9,1fr) 1.4fr;background:#55756c;gap:1px;border:2px solid #79a294;border-radius:11px;overflow:hidden;box-shadow:0 15px 50px #0005}
+.tile{background:var(--paper);border:0;border-radius:0;color:var(--dark);padding:3px 2px 7px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(6.5px,.78vw,11.5px);font-weight:800;line-height:1.05;min-width:0;min-height:0;overflow:hidden;transition:none}
+.tile:hover:not(:disabled){filter:brightness(1.05)}
+.tile.prop{padding-top:20%}
+.tile.corner{background:#c6d4bf}
+.tile.owned{box-shadow:inset 0 -6px 0 var(--owner)}
+.tile.here{outline:3px solid #193c32;outline-offset:-3px;z-index:1}
+.stripe{position:absolute;left:0;right:0;top:0;height:20%;background:var(--group);display:flex;align-items:center;justify-content:center;gap:1px}
+.tname{overflow-wrap:anywhere}
+.price{font-size:.92em;margin-top:3px;font-weight:650}
+.price.rent{background:var(--owner);color:#102e28;border-radius:4px;padding:0 3px;font-weight:850}
+.price.mort{color:#a33;font-weight:850;text-transform:uppercase;font-size:.78em}
+.symbol{font-size:clamp(11px,1.6vw,22px);margin-bottom:3px}
+.house{display:block;width:clamp(4px,.62vw,9px);height:clamp(4px,.62vw,9px);background:#2f9e44;border:1px solid #0a3d1a;border-radius:1px}
+.hotel{display:block;width:clamp(12px,1.6vw,22px);height:clamp(5px,.75vw,10px);background:#d64545;border:1px solid #5a0f0f;border-radius:2px}
+.tokens{position:absolute;bottom:7px;left:1px;right:1px;display:flex;justify-content:center;flex-wrap:wrap;gap:1px;pointer-events:none}
+.token{display:grid;place-items:center;width:clamp(14px,1.7vw,24px);height:clamp(14px,1.7vw,24px);background:var(--c);border:2px solid #fff;border-radius:50%;font-size:clamp(8px,1vw,14px);box-shadow:0 2px 3px #0006}
+.token.moving{animation:hop .16s ease-out}
+.token.jailed{filter:grayscale(.55);border-style:dashed;border-color:#a33}
+@keyframes hop{from{transform:translateY(-6px) scale(.8)}}
+.center{grid-area:2/2/11/11;background:radial-gradient(ellipse,#f2f3e7,#aac5b4);color:var(--dark);display:flex;flex-direction:column;overflow:auto;padding:2.5%}
+.cin{margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;width:100%}
+.wordmark{font-weight:950;font-size:clamp(20px,3.4vw,50px);letter-spacing:-.07em;line-height:1;opacity:.88}
+.turn{display:flex;align-items:center;gap:7px;background:var(--dark);color:#fff;padding:4px 13px 4px 4px;border-radius:30px;font-weight:800;font-size:clamp(11px,1vw,15px)}
+.turn span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c)}
+.dice{display:flex;gap:10px;margin:2px}
+.die{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:clamp(30px,4.2vw,58px);aspect-ratio:1;padding:12%;gap:4%;background:#fff;border-radius:18%;box-shadow:0 4px 0 #85a699}
+.die i{border-radius:50%}
+.die i.on{background:var(--dark)}
+.rolling .die{animation:shake .15s infinite alternate}
+@keyframes shake{to{transform:rotate(14deg) translateY(-5px)}}
+.center .actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.center button{background:#214c3f;color:#fff;font-size:clamp(11px,1.05vw,15px);padding:8px 13px}
+.center button.ghost{background:#ffffffb0;color:var(--dark);border:1px solid #7b9c92}
+.center button.danger{background:#b74e52}
+.center button[data-primary]{box-shadow:0 0 0 3px #c5f58d,0 4px 10px #0003;padding:10px 18px}
+.center button.small{padding:4px 8px;font-size:clamp(10px,.9vw,13px)}
+.status{font-size:clamp(11px,1vw,14px);font-weight:700;max-width:440px}
+.recent{font-size:clamp(9px,.82vw,12px);color:#3d5f55;max-width:440px;line-height:1.35}
+.recent div:first-child{font-weight:750;color:#1f4036}
+.foot{color:#557b71!important;font-size:clamp(8px,.75vw,11px)}
+.hint{font-size:clamp(9px,.75vw,11px);color:#557b71}
+.deedcard{background:#fff;color:var(--dark);border-radius:9px;box-shadow:0 3px 12px #0003;width:min(100%,300px);overflow:hidden;font-size:clamp(10px,.88vw,13px);text-align:left;margin:0 auto}
+.dhead{background:var(--group);padding:7px 10px;font-weight:900;font-size:1.2em;text-align:center;color:#142a25}
+.dhead small{display:block;font-size:.65em;font-weight:700;opacity:.8}
+.dbody{padding:5px 10px 7px}
+.drow{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dashed #d7ddd5}
+.drow:last-child{border:0}
+.setinfo{font-size:.9em;color:#557b71;padding-top:4px}
+.gcard{background:#fff;border-radius:10px;padding:12px 16px;max-width:330px;box-shadow:0 4px 14px #0003;border-top:8px solid #e3a260}
+.gcard.fund{border-top-color:#70b7c9}
+.gdeck{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#557b71}
+.gcard p{font-size:clamp(12px,1.1vw,16px);font-weight:700;margin:6px 0 0}
+.auction{width:min(100%,380px);display:grid;gap:5px}
+.bidline{font-size:clamp(11px,1vw,14px)}
+.timer{height:6px;background:#0002;border-radius:4px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--dark);transition:width 1s linear}
+.bidrow{display:flex;align-items:center;gap:4px;justify-content:center;flex-wrap:wrap}
+.bidrow .who{font-weight:800;margin-right:4px;font-size:clamp(10px,.95vw,14px)}
+.lead{color:#2f7d32;font-weight:900}
+.debt{background:#fff3dc;border:1px solid #e4b562;border-radius:9px;padding:8px 12px;font-size:clamp(11px,1vw,14px)}
+.winner{font-size:clamp(18px,2.4vw,32px);font-weight:950}
+/* side */
+.side{display:grid;gap:10px}
+.player{padding:9px 10px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:9px;margin:6px 0;background:var(--panel2)}
+.player.current{border-color:var(--accent);border-left-color:var(--c);box-shadow:0 0 0 1px var(--accent)}
+.player.out{opacity:.45}
+.ptoken{font-size:18px}
+.cash{font-size:18px;color:#e8ffc6;font-weight:850;margin-left:auto;white-space:nowrap}
+.delta{font-size:12px;margin-left:5px}
+.delta.up{color:var(--good)}
+.delta.down{color:var(--bad)}
+.swatch{width:13px;height:13px;display:inline-block;border-radius:50%;background:var(--c);flex:none}
+.deeds{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.chip{padding:2px 6px;font-size:10.5px;background:var(--group);color:#142a25;border-radius:4px;font-weight:750}
+.chip.m{opacity:.45;text-decoration:line-through}
+.log{max-height:210px;overflow:auto;font-size:13px;line-height:1.4}
+.log div{border-bottom:1px solid #42606488;padding:4px 0}
+.trade{padding:9px;background:#10252b;border:1px solid var(--line);border-radius:8px;margin:7px 0}
+.trade .row{margin-top:6px}
+/* modal */
+.modalbg{position:fixed;inset:0;z-index:10;background:#051016c9;display:grid;place-items:center;padding:15px;backdrop-filter:blur(4px)}
+.modal{background:var(--panel);border:1px solid #6f8b89;border-radius:14px;padding:20px;width:min(680px,100%);max-height:90vh;overflow:auto}
+.modal h2{margin:0 0 12px}
+.modal h3{margin:4px 0 8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols label{display:flex;align-items:center;gap:7px;margin:6px 0}
+.cols input[type=number]{width:110px}
+.setgroup{border:1px solid var(--line);border-left:6px solid var(--group);border-radius:8px;padding:8px 10px;margin:8px 0;background:var(--panel2)}
+.mrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #42606466;margin-top:6px}
+.mname{font-weight:700}
+.rules li{margin:7px 0;line-height:1.45}
+.offerlist{margin:0;padding-left:18px}
+.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;max-width:92vw;padding:10px 14px;border-radius:9px;background:#2b4a50;color:#fff;box-shadow:0 6px 20px #0006;font-weight:600}
+.toast.bad{background:#7a3a2e;color:#ffe7d6}
+@media(max-width:900px){
+ .home{grid-template-columns:1fr;gap:12px;padding:16px}
+ .hero h1{font-size:54px}
+ .hero p{font-size:15px}
+ .layout{display:flex;flex-direction:column;padding:6px;gap:8px}
+ .board,.side{width:100%}
+ .board{min-width:0}
+ .tile{font-size:clamp(5px,1.5vw,9px)}
+ .center{padding:2%}
+ .cin{gap:3px}
+ .wordmark,.recent,.hint{display:none}
+ .turn{font-size:10px;padding:2px 9px 2px 2px}
+ .turn span{width:18px;height:18px}
+ .dice{gap:6px;margin:0}
+ .die{width:24px}
+ .deedcard{width:min(100%,230px);font-size:9px}
+ .dhead{padding:3px 6px}
+ .dbody{padding:2px 7px 3px}
+ .drow{padding:0}
+ .drow.extra{display:none}
+ .gcard{padding:6px 9px}
+ .gcard p{font-size:11px}
+ .center button{padding:5px 8px;font-size:11px}
+ .center button[data-primary]{padding:6px 11px}
+ .status,.bidline,.debt{font-size:10px}
+ .bidrow .who{font-size:10px}
+ .cols,.settings{grid-template-columns:1fr}
+ header{padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<header><div class="logo"><b>▥</b> LAND BARON</div><div id="top"></div></header>
+
+<main id="home" class="home">
+ <section class="hero">
+  <div class="tag">A property trading game</div>
+  <h1>Own the<br><em>horizon.</em></h1>
+  <p>Buy streets, collect rent, build houses and hotels, and squeeze your rivals until they go bankrupt. Play against the computer, pass one device around, or host friends online.</p>
+  <ul class="feat"><li>🤖 Computer opponents that buy, bid, build and trade</li><li>🏠 Classic rules: color sets, houses, hotels, auctions, mortgages</li><li>💾 Autosaves, so you can pick up where you left off</li></ul>
+ </section>
+ <section class="panel form">
+  <h2>Enter the city</h2>
+  <label>Your name<input id="name" maxlength="22" placeholder="Player name" autocomplete="nickname"></label>
+  <div class="row"><label class="grow">Token<select id="token"></select></label><label class="grow">Color<select id="color"></select></label></div>
+  <div id="resumeBox"></div>
+  <button class="big" onclick="createGame('local',3)">▶ Play vs computer</button>
+  <div class="row"><button class="ghost grow" onclick="createGame('local')">👥 Pass &amp; play</button><button class="ghost grow online" onclick="createGame('host')">🌐 Host online</button></div>
+  <div class="divider online">join a friend</div>
+  <div class="row online"><input id="room" class="grow" maxlength="6" placeholder="Room code" onkeydown="if(event.key==='Enter')joinRoom()"><button class="ghost" onclick="joinRoom()">Join</button></div>
+  <div class="row tiny"><label class="filelink">📂 Load a save file<input type="file" accept=".json,application/json" onchange="loadGame(this.files[0]);this.value=''"></label><span class="grow"></span><a href="#" onclick="rulesUI();return false">How to play</a></div>
+  <p class="muted tiny" style="margin:0" id="netNote">Online play needs internet. Everything else works offline.</p>
+ </section>
+</main>
+<main id="lobby" class="lobby hidden"></main>
+<main id="game" class="layout hidden"><div id="board" class="board"></div><aside id="side" class="side"></aside></main>
+<div id="modal" class="modalbg hidden" onclick="if(event.target===this)closeModal()"><section class="modal" id="modalbody" role="dialog" aria-modal="true"></section></div>
+<div id="toast" class="toast hidden" role="status"></div>
+
 <script>
 'use strict';
-// BOARD DATA — an original fictional city.
-const $=id=>document.getElementById(id),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>'$'+Math.round(n).toLocaleString('en-US');
-const TOKENS=['🚗','🎩','🐕','🚢','🎸','🚀'],COLORS=['#f4ad5d','#67caff','#f17b9b','#aae578','#b9a0ff','#38d5cb'],GROUPS=['#aa805e','#70b7c9','#bd84bb','#e3a260','#e07676','#d8c15f','#71b68b','#8299e8'];
-const P=(name,group,price,base,houseCost)=>({name,type:'property',group,price,rent:[base,base*5,base*15,base*32,base*48,base*70],houseCost,mortgage:price/2});
+/*RULES-BEGIN*/
+/* ================= DATA: an original fictional city ================= */
+const TOKENS=['🚗','🎩','🐕','🚢','🎸','🚀'];
+const COLORS=['#f4ad5d','#67caff','#f17b9b','#aae578','#b9a0ff','#38d5cb'];
+const COLOR_NAMES=['Amber','Sky','Rose','Lime','Violet','Teal'];
+const GROUPS=['#aa805e','#70b7c9','#bd84bb','#e3a260','#e07676','#d8c15f','#71b68b','#8299e8'];
+const GROUP_NAMES=['Copper','Harbor','Gallery','Citrus','Ember','Golden','Fern','Crown'];
+const BOT_NAMES=['Vega','Atlas','Juno','Orion','Nova','Rook','Iris','Milo'];
+const money=n=>(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
+const P=(name,group,price,rent,houseCost)=>({name,type:'property',group,price,rent,houseCost,mortgage:price/2,icon:''});
 const X=(name,type,price=0,icon='')=>({name,type,group:null,price,rent:[],houseCost:0,mortgage:price/2,icon});
-const BOARD=[X('Gate of Dawn','go',0,'↻'),P('Copper Row',0,60,2,50),X('Community Fund','fund',0,'✦'),P('Foundry Lane',0,60,4,50),X('City Tax','tax',200,'§'),X('North Terminal','station',200,'▤'),P('Harbor Walk',1,100,6,50),X('Fortune','fortune',0,'✧'),P('Tide Court',1,100,6,50),P('Mariner Square',1,120,8,50),
-X('Detention / Visiting','jail',0,'▦'),P('Gallery Street',2,140,10,100),X('Waterworks','utility',150,'≈'),P('Mosaic Terrace',2,140,10,100),P('Velvet Quarter',2,160,12,100),X('East Terminal','station',200,'▤'),P('Citrus Market',3,180,14,100),X('Community Fund','fund',0,'✦'),P('Saffron Court',3,180,14,100),P('Sunset Arcade',3,200,16,100),
-X('Civic Plaza / Parking','park',0,'✳'),P('Ember Avenue',4,220,18,150),X('Fortune','fortune',0,'✧'),P('Brickworks',4,220,18,150),P('Crimson Heights',4,240,20,150),X('South Terminal','station',200,'▤'),P('Golden Gardens',5,260,22,150),P('Amber Hills',5,260,22,150),X('Power Grid','utility',150,'ϟ'),P('Solstice Park',5,280,24,150),
-X('Go to Detention','gotojail',0,'!'),P('Fern District',6,300,26,200),P('Juniper Grove',6,300,26,200),X('Community Fund','fund',0,'✦'),P('Evergreen Point',6,320,28,200),X('West Terminal','station',200,'▤'),X('Fortune','fortune',0,'✧'),P('Azure Towers',7,350,35,200),X('Luxury Tax','tax',100,'§'),P('Crown Summit',7,400,50,200)].map((b,id)=>({...b,id}));
-const ownable=b=>['property','station','utility'].includes(b.type),group=g=>BOARD.filter(b=>b.type==='property'&&b.group===g).map(b=>b.id);
-// CARD DATA — 16 original cards per deck.
+const BOARD=[
+ X('Gate of Dawn','go',0,'↻'),
+ P('Copper Row',0,60,[2,10,30,90,160,250],50),
+ X('Community Fund','fund',0,'✦'),
+ P('Foundry Lane',0,60,[4,20,60,180,320,450],50),
+ X('City Tax','tax',200,'§'),
+ X('North Terminal','station',200,'▤'),
+ P('Harbor Walk',1,100,[6,30,90,270,400,550],50),
+ X('Fortune','fortune',0,'✧'),
+ P('Tide Court',1,100,[6,30,90,270,400,550],50),
+ P('Mariner Square',1,120,[8,40,100,300,450,600],50),
+ X('Detention / Visiting','jail',0,'▦'),
+ P('Gallery Street',2,140,[10,50,150,450,625,750],100),
+ X('Waterworks','utility',150,'≈'),
+ P('Mosaic Terrace',2,140,[10,50,150,450,625,750],100),
+ P('Velvet Quarter',2,160,[12,60,180,500,700,900],100),
+ X('East Terminal','station',200,'▤'),
+ P('Citrus Market',3,180,[14,70,200,550,750,950],100),
+ X('Community Fund','fund',0,'✦'),
+ P('Saffron Court',3,180,[14,70,200,550,750,950],100),
+ P('Sunset Arcade',3,200,[16,80,220,600,800,1000],100),
+ X('Civic Plaza / Parking','park',0,'✳'),
+ P('Ember Avenue',4,220,[18,90,250,700,875,1050],150),
+ X('Fortune','fortune',0,'✧'),
+ P('Brickworks',4,220,[18,90,250,700,875,1050],150),
+ P('Crimson Heights',4,240,[20,100,300,750,925,1100],150),
+ X('South Terminal','station',200,'▤'),
+ P('Golden Gardens',5,260,[22,110,330,800,975,1150],150),
+ P('Amber Hills',5,260,[22,110,330,800,975,1150],150),
+ X('Power Grid','utility',150,'ϟ'),
+ P('Solstice Park',5,280,[24,120,360,850,1025,1200],150),
+ X('Go to Detention','gotojail',0,'!'),
+ P('Fern District',6,300,[26,130,390,900,1100,1275],200),
+ P('Juniper Grove',6,300,[26,130,390,900,1100,1275],200),
+ X('Community Fund','fund',0,'✦'),
+ P('Evergreen Point',6,320,[28,150,450,1000,1200,1400],200),
+ X('West Terminal','station',200,'▤'),
+ X('Fortune','fortune',0,'✧'),
+ P('Azure Towers',7,350,[35,175,500,1100,1300,1500],200),
+ X('Luxury Tax','tax',100,'§'),
+ P('Crown Summit',7,400,[50,200,600,1400,1700,2000],200)
+].map((b,id)=>({...b,id}));
+const ownable=b=>['property','station','utility'].includes(b.type);
+const GROUP_IDS=GROUPS.map((_,g)=>BOARD.filter(b=>b.type==='property'&&b.group===g).map(b=>b.id));
+const group=g=>GROUP_IDS[g]||[];
 const C=(text,kind,n=0)=>({text,kind,n});
 const DECKS={
-fortune:[C('A dawn express carries you to Gate of Dawn. Collect $200.','to',0),C('A private invitation awaits at Crown Summit.','to',39),C('Visit Crimson Heights for the district summit.','to',24),C('Inspect Waterworks.','to',12),C('Catch the next terminal express.','nearest','station'),C('A detour sends you back three spaces.','back',3),C('Your design wins a city award. Receive $150.','cash',150),C('Market dividends arrive. Receive $50.','cash',50),C('A permit error costs $50.','cash',-50),C('Storm repairs cost $25 per house and $100 per hotel.','repair',[25,100]),C('Your mayoral dinner costs $25 to every rival.','each',-25),C('Every rival contributes $20 to your project.','each',20),C('A legal waiver grants one free release card.','release'),C('An inspection sends you directly to detention.','jail'),C('Visit Copper Row for a new opportunity.','to',1),C('Your commercial lease returns $100.','cash',100)],
-fund:[C('Civic scholarship award: receive $200.','cash',200),C('Clinic charges cost $50.','cash',-50),C('An unexpected tax refund returns $20.','cash',20),C('Receive a $100 restoration grant.','cash',100),C('Make a $100 infrastructure contribution.','cash',-100),C('You win a $25 neighbourhood award.','cash',25),C('Collect $10 from each rival for your community event.','each',10),C('Donate $10 to every rival’s local project.','each',-10),C('Emergency repairs: $40 per house and $115 per hotel.','repair',[40,115]),C('Community legal aid grants a free release card.','release'),C('Proceed directly to detention for a civic hearing.','jail'),C('A city parade brings you to Gate of Dawn.','to',0),C('A delayed bus sends you back three spaces.','back',3),C('Visit Golden Gardens for the festival.','to',26),C('Energy efficiency rebate: receive $75.','cash',75),C('Public library contribution: pay $40.','cash',-40)]};
-const DEFAULT={cash:1500,jackpot:false,auction:true,doubleGo:false,limit:0};
-let S=null,V=null,mode='',room='',me=null,localActor=null,peer=null,hostConn=null,links=new Map(),errorTimer,modalId=null,tradeDraft=null,hostLost=false;
-const randSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0]||1;
-// GAME RULES — deterministic RNG and host-only state.
-function rand(s){let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296}
+ fortune:[
+  C('A dawn express carries you to Gate of Dawn. Collect $200.','to',0),
+  C('A private invitation awaits at Crown Summit. Advance there.','to',39),
+  C('Attend the district summit at Crimson Heights. If you pass Gate of Dawn, collect $200.','to',24),
+  C('Gallery opening night! Advance to Gallery Street. If you pass Gate of Dawn, collect $200.','to',11),
+  C('Catch the next terminal express. If it is owned, pay the owner double rent.','nearest','station'),
+  C('Express transfer: advance to the nearest terminal. If it is owned, pay the owner double rent.','nearest','station'),
+  C('Inspect the nearest utility. If it is owned, roll the dice and pay the owner 10× the roll.','nearest','utility'),
+  C('A detour sends you back three spaces.','back',3),
+  C('Your design wins a city award. Collect $150.','cash',150),
+  C('Market dividends arrive. Collect $50.','cash',50),
+  C('A parking ticket costs $15.','cash',-15),
+  C('Storm repairs: pay $25 per house and $100 per hotel.','repair',[25,100]),
+  C('You host the mayoral dinner. Pay each rival $50.','each',-50),
+  C('A legal waiver grants one free release from detention. Keep this card.','release'),
+  C('An inspection sends you directly to detention. Do not pass Gate of Dawn.','jail'),
+  C('Take a ride to North Terminal. If you pass Gate of Dawn, collect $200.','to',5)],
+ fund:[
+  C('Civic scholarship award: collect $200.','cash',200),
+  C('Clinic charges: pay $50.','cash',-50),
+  C('An unexpected tax refund: collect $20.','cash',20),
+  C('Restoration grant: collect $100.','cash',100),
+  C('Infrastructure contribution: pay $100.','cash',-100),
+  C('You win a neighbourhood award: collect $25.','cash',25),
+  C('Community event! Collect $10 from each rival.','each',10),
+  C('Sale of shares: collect $50.','cash',50),
+  C('Emergency repairs: pay $40 per house and $115 per hotel.','repair',[40,115]),
+  C('Community legal aid grants a free release from detention. Keep this card.','release'),
+  C('Proceed directly to detention for a civic hearing. Do not pass Gate of Dawn.','jail'),
+  C('A city parade carries you to Gate of Dawn. Collect $200.','to',0),
+  C('Holiday savings mature: collect $100.','cash',100),
+  C('Visit Golden Gardens for the festival. If you pass Gate of Dawn, collect $200.','to',26),
+  C('Energy efficiency rebate: collect $75.','cash',75),
+  C('School supplies drive: pay $50.','cash',-50)]};
+const DEFAULT={cash:1500,jackpot:false,auction:true,doubleGo:false,limit:0,quick:false};
+const TRADE_PHASES=['roll','end','debt','buy','card'];
+
+/* ================= RULES: host-only, deterministic RNG, no DOM ================= */
+function rand(s){let x=(s.rng>>>0)||1;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296}
 function shuffle(s,a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand(s)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function rollDice(s){return [1+Math.floor(rand(s)*6),1+Math.floor(rand(s)*6)]}
-function newState(){return {version:1,stage:'lobby',settings:{...DEFAULT},players:[],assets:BOARD.map(()=>({owner:null,h:0,m:false})),rng:randSeed(),resume:{},deck:{},discard:{fortune:[],fund:[]},turn:0,order:[],phase:'roll',doubles:0,bonus:false,dice:[1,1],tasks:[],motion:null,auction:null,debt:null,buy:null,card:null,trades:[],nextTrade:1,jackpot:0,elapsed:0,log:[],chat:[],winner:null,revision:0}}
-const player=(s,id)=>s.players.find(p=>p.id===id),current=s=>player(s,s.order[s.turn]),live=s=>s.players.filter(p=>!p.out),owned=(s,id)=>BOARD.filter(b=>s.assets[b.id].owner===id);
-function monopoly(s,i,id){return BOARD[i].type==='property'&&group(BOARD[i].group).every(k=>s.assets[k].owner===id)}
+const randomId=n=>Array.from(crypto.getRandomValues(new Uint32Array(n))).join('-');
+function newState(){return {version:2,stage:'lobby',host:null,settings:{...DEFAULT},players:[],assets:BOARD.map(()=>({owner:null,h:0,m:false})),rng:crypto.getRandomValues(new Uint32Array(1))[0]||1,resume:{},deck:{fortune:[],fund:[]},discard:{fortune:[],fund:[]},botMem:{wait:0,key:null,limits:{},offers:{},errors:0},turn:0,turns:0,order:[],phase:'roll',doubles:0,bonus:false,dice:[1,1],rollWait:0,tasks:[],motion:null,auction:null,nextAuction:1,debt:null,buy:null,card:null,special:null,trades:[],nextTrade:1,jackpot:0,elapsed:0,log:[],chat:[],winner:null,revision:0}}
+const player=(s,id)=>s.players.find(p=>p.id===id);
+const current=s=>player(s,s.order[s.turn]);
+const live=s=>s.players.filter(p=>!p.out);
+const owned=(s,id)=>BOARD.filter(b=>s.assets[b.id].owner===id);
+const need=(ok,msg='That move is not allowed')=>{if(!ok)throw Error(msg)};
+const note=(s,t)=>{s.log.unshift(t);if(s.log.length>100)s.log.length=100};
+const paused=s=>s.stage==='game'&&live(s).some(p=>!p.connected);
+const minBid=a=>a.bidder===null?10:a.bid+5;
+function seat(s,name,token,color,bot=false){
+ name=String(name||'').trim().replace(/\s+/g,' ').slice(0,22);
+ need(name,'Enter a name');
+ need(!s.players.some(p=>p.name.toLowerCase()===name.toLowerCase()),'That name is already taken');
+ need(s.players.length<6,'The table is full (6 players)');
+ const used=(k,v)=>s.players.some(p=>p[k]===v);
+ if(!TOKENS.includes(token)||used('token',token))token=TOKENS.find(x=>!used('token',x));
+ if(!COLORS.includes(color)||used('color',color))color=COLORS.find(x=>!used('color',x));
+ const p={id:randomId(2),name,token,color,bot:!!bot,connected:true,cash:0,pos:0,jail:0,cards:[],out:false};
+ s.players.push(p);s.resume[p.id]=randomId(4);return p}
+function seatBot(s){return seat(s,BOT_NAMES.find(n=>!s.players.some(p=>p.name.toLowerCase()===n.toLowerCase())),null,null,true)}
+function monopoly(s,i,id){const b=BOARD[i];return b.type==='property'&&group(b.group).every(k=>s.assets[k].owner===id)}
 function inventory(s){return {houses:32-s.assets.reduce((n,a)=>n+(a.h===5?0:a.h),0),hotels:12-s.assets.filter(a=>a.h===5).length}}
-function net(s,p){return p.cash+owned(s,p.id).reduce((n,b)=>n+(s.assets[b.id].m?b.price/2:b.price)+s.assets[b.id].h*b.houseCost,0)}
-function calculateRent(s,i,dice=s.dice[0]+s.dice[1]){let b=BOARD[i],a=s.assets[i];if(a.owner===null||a.m)return 0;let count=t=>owned(s,a.owner).filter(x=>x.type===t).length;if(b.type==='station')return 25*2**(count('station')-1);if(b.type==='utility')return dice*(count('utility')===2?10:4);if(b.type==='property')return a.h?b.rent[a.h]:b.rent[0]*(monopoly(s,i,a.owner)?2:1);return 0}
-function canBuild(s,id,i){const b=BOARD[i],a=s.assets[i],p=player(s,id),stock=inventory(s);return !!(b?.type==='property'&&a.owner===id&&monopoly(s,i,id)&&group(b.group).every(k=>!s.assets[k].m)&&a.h<5&&a.h===Math.min(...group(b.group).map(k=>s.assets[k].h))&&p.cash>=b.houseCost&&(a.h===4?stock.hotels>0:stock.houses>0))}
-function canSell(s,id,i){let b=BOARD[i],a=s.assets[i];return !!(b?.type==='property'&&a.owner===id&&a.h>0&&a.h===Math.max(...group(b.group).map(k=>s.assets[k].h))&&(a.h!==5||inventory(s).houses>=4))}
-function canMortgage(s,id,i){let b=BOARD[i],a=s.assets[i];return !!(b&&ownable(b)&&a.owner===id&&!a.m&&(b.type!=='property'||group(b.group).every(k=>s.assets[k].h===0)))}
-function transferable(s,id,i){let b=BOARD[i],a=s.assets[i];return !!(b&&ownable(b)&&a.owner===id&&(b.type!=='property'||group(b.group).every(k=>!s.assets[k].h)))}
-const need=(ok,msg='Illegal action')=>{if(!ok)throw Error(msg)},note=(s,t)=>{s.log.unshift(t);s.log=s.log.slice(0,100)},paused=s=>mode==='host'&&live(s).some(p=>!p.connected);
-function award(s,id,n){let p=player(s,id);if(p&&!p.out){p.cash+=n;note(s,p.name+' received '+money(n)+'.')}}
-function movePlayer(s,id,steps){s.motion={id,left:Math.abs(steps),dir:steps<0?-1:1,wait:0};s.phase='moving';if(!steps){s.motion=null;land(s,id)}}
-function jail(s,id){let p=player(s,id);p.pos=10;p.jail=3;s.bonus=false;s.doubles=0;note(s,p.name+' was sent to detention.')}
+function net(s,p){return p.cash+owned(s,p.id).reduce((n,b)=>{const a=s.assets[b.id];return n+(a.m?b.price/2:b.price)+a.h*b.houseCost},0)}
+function maxRaise(s,id){return owned(s,id).reduce((n,b)=>{const a=s.assets[b.id];return n+a.h*b.houseCost/2+(a.m?0:b.mortgage)},0)}
+function utilityCount(s,id){return owned(s,id).filter(x=>x.type==='utility').length}
+function calculateRent(s,i,dice=s.dice[0]+s.dice[1]){
+ const b=BOARD[i],a=s.assets[i];if(!b||a.owner===null||a.m)return 0;
+ if(b.type==='station')return 25*2**(owned(s,a.owner).filter(x=>x.type==='station').length-1);
+ if(b.type==='utility')return dice*(utilityCount(s,a.owner)===2?10:4);
+ if(b.type==='property')return a.h?b.rent[a.h]:b.rent[0]*(monopoly(s,i,a.owner)?2:1);
+ return 0}
+function canBuild(s,id,i){const b=BOARD[i],a=s.assets[i],p=player(s,id),stock=inventory(s);return !!(b?.type==='property'&&p&&a.owner===id&&monopoly(s,i,id)&&group(b.group).every(k=>!s.assets[k].m)&&a.h<5&&a.h===Math.min(...group(b.group).map(k=>s.assets[k].h))&&p.cash>=b.houseCost&&(a.h===4?stock.hotels>0:stock.houses>0))}
+function canSell(s,id,i){const b=BOARD[i],a=s.assets[i];return !!(b?.type==='property'&&a.owner===id&&a.h>0&&a.h===Math.max(...group(b.group).map(k=>s.assets[k].h)))}
+function canMortgage(s,id,i){const b=BOARD[i],a=s.assets[i];return !!(b&&ownable(b)&&a.owner===id&&!a.m&&(b.type!=='property'||group(b.group).every(k=>s.assets[k].h===0)))}
+function transferable(s,id,i){const b=BOARD[i],a=s.assets[i];return !!(b&&ownable(b)&&a.owner===id&&(b.type!=='property'||group(b.group).every(k=>!s.assets[k].h)))}
+function buildOne(s,id,i){s.assets[i].h++;player(s,id).cash-=BOARD[i].houseCost}
+// Sell one building level for half its cost. A hotel goes back to 4 houses; if the bank has no houses left, the whole stack is sold.
+function sellOne(s,id,i){const b=BOARD[i],a=s.assets[i];let levels=1;if(a.h===5&&inventory(s).houses<4){levels=5;a.h=0}else a.h--;const n=levels*b.houseCost/2;player(s,id).cash+=n;return n}
+function award(s,id,n,why){const p=player(s,id);if(p&&!p.out){p.cash+=n;note(s,p.name+' '+(why||'received')+' '+money(n)+'.')}}
+const payment=(from,to,n,why='',tax=false)=>({kind:'pay',from,to,n:Math.max(0,Math.round(n)),why,tax});
+function pay(s,d){const p=player(s,d.from),q=d.to!==null?player(s,d.to):null;p.cash-=d.n;if(q&&!q.out)q.cash+=d.n;else if(d.tax&&s.settings.jackpot)s.jackpot+=d.n;note(s,p.name+' paid '+money(d.n)+(d.why?' '+d.why:'')+' to '+(q?q.name:'the city')+'.')}
+function movePlayer(s,id,steps){if(!steps){land(s,id);return}s.motion={id,left:Math.abs(steps),dir:steps<0?-1:1,wait:0,speed:Math.abs(steps)>12?70:115};s.phase='moving'}
+function sendToJail(s,id){const p=player(s,id);p.pos=10;p.jail=3;s.motion=null;if(current(s)?.id===id){s.bonus=false;s.doubles=0}note(s,p.name+' was sent to detention.')}
 function finish(s){if(checkWin(s))return;if(current(s).out){nextTurn(s);return}s.phase=s.bonus?'roll':'end';s.bonus=false}
-function nextTurn(s){if(checkWin(s))return;do{s.turn=(s.turn+1)%s.order.length}while(current(s).out);s.phase='roll';s.doubles=0;s.bonus=false;note(s,current(s).name+"'s turn.")}
-function checkWin(s,timed=false){let a=live(s);if(s.stage!=='game')return false;if(a.length<=1||timed){let sorted=[...s.players].sort((p,q)=>Number(p.out)-Number(q.out)||net(s,q)-net(s,p));s.stage='finished';s.winner=sorted[0]?.id;s.phase='finished';s.motion=null;note(s,sorted[0].name+' wins Land Baron!');return true}return false}
-const payment=(from,to,n,tax=false)=>({kind:'pay',from,to,n,tax});
-function pay(s,d){let p=player(s,d.from);p.cash-=d.n;if(d.to!==null&&!player(s,d.to).out)player(s,d.to).cash+=d.n;else if(d.tax&&s.settings.jackpot)s.jackpot+=d.n;note(s,p.name+' paid '+money(d.n)+' to '+(d.to===null?'the city':player(s,d.to).name)+'.')}
-function resolveDebt(s){let d=s.debt;if(!d||player(s,d.from).cash<d.n)return false;pay(s,d);s.debt=null;drain(s);return true}
-function drain(s){if(checkWin(s))return;s.phase='resolve';while(s.tasks.length){let t=s.tasks.shift();if(t.kind==='pay'){if(player(s,t.from).out)continue;s.debt=t;s.phase='debt';if(player(s,t.from).cash<t.n)return;pay(s,t);s.debt=null}
-else if(t.kind==='move'){if(!player(s,t.id).out){movePlayer(s,t.id,t.steps);return}}
-else if(t.kind==='auction'){beginAuction(s,t.i);return}
-else if(t.kind==='bail'){let p=player(s,t.id);if(!p.out){p.jail=0;if(t.steps){movePlayer(s,p.id,t.steps);return}else{s.phase='roll';return}}}}finish(s)}
-function land(s,id){let p=player(s,id),b=BOARD[p.pos],a=s.assets[b.id];note(s,p.name+' landed on '+b.name+'.');if(ownable(b)){if(a.owner===null){s.buy=b.id;s.phase='buy';return}if(a.owner!==id&&!a.m)s.tasks.unshift(payment(id,a.owner,calculateRent(s,b.id)))}
-else if(b.type==='tax')s.tasks.unshift(payment(id,null,b.price,true));
-else if(b.type==='gotojail')jail(s,id);
-else if(b.type==='park'&&s.settings.jackpot&&s.jackpot){award(s,id,s.jackpot);s.jackpot=0}
-else if(b.type==='fortune'||b.type==='fund'){drawCard(s,b.type,id);return}drain(s)}
-function drawCard(s,deck,id){if(!s.deck[deck].length){s.deck[deck]=shuffle(s,s.discard[deck]);s.discard[deck]=[]}if(!s.deck[deck].length){drain(s);return}let index=s.deck[deck].shift();s.card={deck,index,id};s.phase='card';note(s,player(s,id).name+' drew: '+DECKS[deck][index].text)}
-function applyCard(s){let {deck,index,id}=s.card,c=DECKS[deck][index],p=player(s,id);s.card=null;if(c.kind!=='release')s.discard[deck].push(index);
-if(c.kind==='cash'){if(c.n>=0)award(s,id,c.n);else s.tasks.unshift(payment(id,null,-c.n,true))}
-else if(c.kind==='to'){movePlayer(s,id,(c.n-p.pos+40)%40||40);return}
-else if(c.kind==='back'){movePlayer(s,id,-c.n);return}
-else if(c.kind==='nearest'){let n=1;while(BOARD[(p.pos+n)%40].type!==c.n)n++;movePlayer(s,id,n);return}
-else if(c.kind==='jail')jail(s,id);
-else if(c.kind==='release'){p.cards.push({deck,index});note(s,p.name+' kept a release card.')}
-else if(c.kind==='repair'){let n=owned(s,id).reduce((v,b)=>v+(s.assets[b.id].h===5?c.n[1]:s.assets[b.id].h*c.n[0]),0);if(n)s.tasks.unshift(payment(id,null,n))}
-else if(c.kind==='each')s.tasks.unshift(...live(s).filter(q=>q.id!==id).map(q=>c.n>0?payment(q.id,id,c.n):payment(id,q.id,-c.n)));
-drain(s)}
-function beginAuction(s,i){s.buy=null;s.auction={i,bid:0,bidder:null,left:20000};s.phase='auction';note(s,'Auction opened for '+BOARD[i].name+'.')}
-function closeAuction(s){let a=s.auction;s.auction=null;if(a.bidder!==null){let p=player(s,a.bidder);if(!p.out&&p.cash>=a.bid){p.cash-=a.bid;s.assets[a.i].owner=p.id;note(s,p.name+' won '+BOARD[a.i].name+' for '+money(a.bid)+'.')}}else note(s,BOARD[a.i].name+' received no bids.');drain(s)}
-function bankrupt(s){let d=s.debt,p=player(s,d.from),creditor=d.to!==null&&!player(s,d.to).out?player(s,d.to):null,list=owned(s,p.id);for(let b of list){let a=s.assets[b.id];p.cash+=Math.floor(a.h*b.houseCost/2);a.h=0;a.owner=creditor?.id??null;if(!creditor)a.m=false}if(creditor){creditor.cash+=p.cash;creditor.cards.push(...p.cards)}else{p.cards.forEach(c=>s.discard[c.deck].push(c.index));s.tasks.unshift(...list.map(b=>({kind:'auction',i:b.id})))}p.cash=0;p.cards=[];p.out=true;s.debt=null;s.trades=s.trades.filter(t=>t.from!==p.id&&t.to!==p.id);note(s,p.name+' is bankrupt.');if(!checkWin(s))drain(s)}
-function tradeSide(s,id,x){need(x&&Array.isArray(x.props)&&x.props.length<=28&&Number.isSafeInteger(x.cash)&&x.cash>=0&&Number.isSafeInteger(x.cards)&&x.cards>=0,'Invalid trade');let p=player(s,id);need(p&&!p.out&&x.cash<=p.cash&&x.cards<=p.cards.length,'Insufficient trade assets');need(new Set(x.props).size===x.props.length&&x.props.every(i=>Number.isInteger(i)&&transferable(s,id,i)),'Deed unavailable');return {cash:x.cash,cards:x.cards,props:[...x.props]}}
-function validateTrade(s,t){need(t.from!==t.to&&player(s,t.from)&&player(s,t.to),'Invalid partner');let a=tradeSide(s,t.from,t.give),b=tradeSide(s,t.to,t.take);need(a.cash+b.cash+a.cards+b.cards+a.props.length+b.props.length>0,'Empty offer');return {give:a,take:b}}
-function applyTrade(s,t){let {give:a,take:b}=validateTrade(s,t),p=player(s,t.from),q=player(s,t.to),pc=p.cards.splice(0,a.cards),qc=q.cards.splice(0,b.cards);p.cash+=b.cash-a.cash;q.cash+=a.cash-b.cash;p.cards.push(...qc);q.cards.push(...pc);a.props.forEach(i=>s.assets[i].owner=q.id);b.props.forEach(i=>s.assets[i].owner=p.id);note(s,p.name+' and '+q.name+' completed a trade.')}
-function start(s){need(s.players.length>=2&&s.players.length<=6&&s.players.every(p=>p.connected),'Need 2–6 connected players');s.stage='game';s.order=shuffle(s,s.players.map(p=>p.id));s.players.forEach(p=>{p.cash=s.settings.cash;p.pos=0;p.jail=0;p.cards=[];p.out=false});for(let d in DECKS)s.deck[d]=shuffle(s,DECKS[d].map((_,i)=>i));note(s,current(s).name+' takes the first turn.')}
-function tick(s,dt){if(s.stage!=='game'||paused(s))return false;s.elapsed+=dt;if(s.settings.limit&&s.elapsed>=s.settings.limit*60000){checkWin(s,true);return true}
-if(s.phase==='rolling'){s.rollWait-=dt;if(s.rollWait<=0){let p=current(s),[a,b]=s.dice,d=a===b;note(s,p.name+' rolled '+a+' + '+b+(d?' (doubles).':'.'));if(p.jail){s.bonus=false;if(d){p.jail=0;movePlayer(s,p.id,a+b)}else if(--p.jail===0){s.tasks.unshift(payment(p.id,null,50,true),{kind:'bail',id:p.id,steps:a+b});drain(s)}else finish(s)}else{s.doubles=d?s.doubles+1:0;s.bonus=d;if(s.doubles===3){jail(s,p.id);finish(s)}else movePlayer(s,p.id,a+b)}return true}}
-if(s.phase==='moving'&&s.motion){let m=s.motion;m.wait-=dt;if(m.wait<=0){let p=player(s,m.id);p.pos=(p.pos+m.dir+40)%40;m.left--;if(m.dir===1&&p.pos===0)award(s,p.id,200+(m.left===0&&s.settings.doubleGo?200:0));m.wait=115;if(!m.left){s.motion=null;land(s,p.id)}return true}}
-if(s.phase==='auction'){s.auction.left-=dt;if(s.auction.left<=0){closeAuction(s);return true}}return false}
-// Host validator: connection identity is supplied by host, never client payload.
-function action(s,id,a){let p=player(s,id);need(p&&p.connected&&a&&typeof a.type==='string','Unknown player');let t=a.type;
-if(t==='chat'){let text=String(a.text||'').trim().slice(0,180);need(text,'Empty message');s.chat.push({name:p.name,text});s.chat=s.chat.slice(-60);return}
-if(s.stage==='lobby'){need(id===me,'Host only');if(t==='settings'){let n=Number(a.cash),limit=Number(a.limit);need(Number.isInteger(n)&&n>=100&&n<=100000&&[0,30,60,90].includes(limit),'Invalid settings');s.settings={cash:n,limit,jackpot:a.jackpot===true,auction:a.auction===true,doubleGo:a.doubleGo===true};return}if(t==='start'){start(s);return}throw Error('Lobby action not allowed')}
-need(s.stage==='game'&&!p.out&&!paused(s),'Game paused or finished');let active=current(s).id===id,managing=(active&&['roll','end'].includes(s.phase))||(s.phase==='debt'&&s.debt.from===id),i=a.i,b=BOARD[i],asset=s.assets[i];
-if(t==='trade'){need(['roll','end','debt','buy','card'].includes(s.phase),'Wait for current action');let to=String(a.to),q=player(s,to);need(q?.connected&&!q.out&&to!==id,'Invalid partner');let offer={id:s.nextTrade,from:id,to,give:a.give,take:a.take};Object.assign(offer,validateTrade(s,offer));if(a.counter){let original=s.trades.find(x=>x.id===a.counter);need(original&&original.to===id&&original.from===to,'Invalid counteroffer');s.trades=s.trades.filter(x=>x.id!==original.id)}need(s.trades.length<30,'Too many offers');s.nextTrade++;s.trades.push(offer);note(s,p.name+' proposed a trade.');return}
-if(['accept','reject','cancel'].includes(t)){let offer=s.trades.find(x=>x.id===a.id);need(offer&&(t==='cancel'?offer.from===id:offer.to===id),'Offer unavailable');if(t==='accept'){need(['roll','end','debt','buy','card'].includes(s.phase),'Wait for current action');applyTrade(s,offer)}s.trades=s.trades.filter(x=>x.id!==offer.id);return}
-if(t==='bid'){need(s.phase==='auction','No auction');let n=Number(a.amount);need(Number.isSafeInteger(n)&&n>=s.auction.bid+5&&n<=p.cash,'Bid must increase by at least $5 and be affordable');s.auction.bid=n;s.auction.bidder=id;s.auction.left=Math.max(6000,s.auction.left);note(s,p.name+' bid '+money(n)+'.');return}
-if(['build','sell','mortgage','unmortgage'].includes(t)){need(managing&&Number.isInteger(i)&&asset?.owner===id,'Not your management phase');if(t==='build'){need(s.phase!=='debt'&&canBuild(s,id,i),'Cannot build');asset.h++;p.cash-=b.houseCost}else if(t==='sell'){need(canSell(s,id,i),'Cannot sell evenly or insufficient bank houses');asset.h--;p.cash+=Math.floor(b.houseCost/2)}else if(t==='mortgage'){need(canMortgage(s,id,i),'Sell group buildings first');asset.m=true;p.cash+=b.mortgage}else{let n=Math.ceil(b.mortgage*1.1);need(s.phase!=='debt'&&asset.m&&p.cash>=n,'Cannot redeem');asset.m=false;p.cash-=n}note(s,p.name+' '+t+' · '+b.name+'.');return}
-if(t==='settle'||t==='bankrupt'){need(s.phase==='debt'&&s.debt.from===id,'Not your debt');if(t==='settle'){need(p.cash>=s.debt.n,'Raise more cash');resolveDebt(s)}else{need(p.cash<s.debt.n,'You can pay this debt');bankrupt(s)}return}
-need(active,'Not your turn');
-if(t==='roll'){need(s.phase==='roll','Cannot roll now');s.dice=rollDice(s);s.rollWait=650;s.phase='rolling';return}
-if(t==='bail'||t==='release'){need(s.phase==='roll'&&p.jail>0,'Not detained');if(t==='release'){need(p.cards.length,'No release card');let c=p.cards.shift();s.discard[c.deck].push(c.index);p.jail=0;note(s,p.name+' used a release card.')}else{s.tasks.unshift(payment(id,null,50,true),{kind:'bail',id,steps:0});drain(s)}return}
-if(t==='buy'||t==='decline'){need(s.phase==='buy'&&s.buy!==null,'No purchase pending');let i=s.buy,b=BOARD[i];need(s.assets[i].owner===null,'Already owned');if(t==='buy'){need(p.cash>=b.price,'Not enough cash');p.cash-=b.price;s.assets[i].owner=id;s.buy=null;note(s,p.name+' bought '+b.name+'.');drain(s)}else if(s.settings.auction)beginAuction(s,i);else{s.buy=null;drain(s)}return}
-if(t==='card'){need(s.phase==='card'&&s.card.id===id,'No card pending');applyCard(s);return}
-if(t==='end'){need(s.phase==='end','Finish the turn first');nextTurn(s);return}throw Error('Unknown action')}
-// NETWORK — private RNG and deck order never leave the host.
-function notify(text){$('error').textContent=text;$('error').classList.remove('hidden');clearTimeout(errorTimer);errorTimer=setTimeout(()=>$('error').classList.add('hidden'),5200)}
-function code(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));return [...r].map(x=>a[x%a.length]).join('')}
-function seat(name,token,color){name=String(name||'').trim().slice(0,22);need(name,'Enter a name');need(!S.players.some(p=>p.name.toLowerCase()===name.toLowerCase()),'Name already used');need(S.players.length<6,'Room is full');let used=(key,value)=>S.players.some(p=>p[key]===value);if(!TOKENS.includes(token)||used('token',token))token=TOKENS.find(x=>!used('token',x));if(!COLORS.includes(color)||used('color',color))color=COLORS.find(x=>!used('color',x));let p={id:crypto.getRandomValues(new Uint32Array(2)).join('-'),name,token,color,connected:true,cash:0,pos:0,jail:0,cards:[],out:false};S.players.push(p);S.resume[p.id]=crypto.getRandomValues(new Uint32Array(4)).join("-");return p}
-function profile(){return {name:$('name').value,token:$('token').value,color:$('color').value}}
-function view(){let {rng,deck,discard,resume,...publicState}=S;return JSON.parse(JSON.stringify(publicState))}
-function broadcast(){S.revision++;V=view();render();for(let [c,id] of links)if(c.open)try{c.send({type:'state',state:V,room})}catch{}}
-function dispatch(id,a,c=null){try{action(S,id,a);broadcast();return true}catch(e){if(c?.open)c.send({type:'error',text:e.message});else notify(e.message);return false}}
-function send(type,extra={}){let a={type,...extra};if(mode==='client'){if(hostConn?.open&&!hostLost)hostConn.send({type:'action',action:a});else notify('Host connection lost. Rejoin the room.')}else return dispatch(mode==='local'?localActor||me:me,a)}
-function createRoom(){try{need($('name').value.trim(),'Enter a name');S=newState();let p=seat(...Object.values(profile()));me=p.id;localActor=me;room=code();if($('local').checked){mode='local';broadcast()}else openHost()}catch(e){notify(e.message)}}
-function openHost(){need(typeof Peer!=='undefined','PeerJS unavailable. Try hot-seat.');mode='host';hostLost=false;peer=new Peer('landbaron-'+room);notify('Creating room…');peer.on('open',()=>{broadcast();notify('Room '+room+' ready.')});peer.on('connection',attach);peer.on('error',e=>notify('Network: '+e.message));peer.on('disconnected',()=>{notify('Signaling disconnected. Reconnecting.');try{peer.reconnect()}catch{}})}
-function attach(c){let id=null;c.on('data',m=>{try{need(m&&typeof m==='object','Bad request');if(m.type==='hello'){need(id===null,'Already joined');let name=String(m.name||'').trim().slice(0,22),old=S.players.find(p=>p.name.toLowerCase()===name.toLowerCase());if(old){need(!old.connected&&!old.out,'Name already connected or eliminated');need(m.resume===S.resume[old.id],'Resume from your original browser');old.connected=true;id=old.id;note(S,old.name+' rejoined.')}else{need(S.stage==='lobby','Match started; rejoin using original name');id=seat(name,m.token,m.color).id}links.set(c,id);c.send({type:'welcome',id,room,resume:S.resume[id]});broadcast()}else if(m.type==='action'){need(id!==null,'Join first');dispatch(id,m.action,c)}}catch(e){try{c.send({type:'error',text:e.message})}catch{}}});c.on('close',()=>{if(id!==null){links.delete(c);let p=player(S,id);if(p){p.connected=false;note(S,p.name+' disconnected.');broadcast()}}});c.on('error',()=>{try{c.close()}catch{}})}
-function joinRoom(){try{need(typeof Peer!=='undefined','PeerJS unavailable');room=$('room').value.trim().toUpperCase();need(/^[A-Z0-9]{6}$/.test(room),'Enter a 6-character room code');need($('name').value.trim(),'Enter a name');if(peer)peer.destroy();mode='client';hostLost=false;const info=profile();try{info.resume=localStorage.getItem('landbaron:'+room+':'+info.name.trim().toLowerCase())}catch{}peer=new Peer();notify('Connecting to '+room+'…');peer.on('open',()=>{hostConn=peer.connect('landbaron-'+room,{reliable:true});hostConn.on('open',()=>hostConn.send({type:'hello',...info}));hostConn.on('data',m=>{if(m.type==='welcome'){me=m.id;room=m.room;hostLost=false;try{localStorage.setItem('landbaron:'+room+':'+info.name.trim().toLowerCase(),m.resume)}catch{}}if(m.type==='state'&&me){V=m.state;render()}if(m.type==='error')notify(m.text)});hostConn.on('close',lostHost);hostConn.on('error',lostHost)});peer.on('error',e=>{notify('Connection failed: '+e.message);if(V)lostHost()})}catch(e){notify(e.message)}}
-function lostHost(){hostLost=true;notify('Host disconnected. They must reopen or restore the match.');render()}
-function rejoin(){if(peer)peer.destroy();V=null;me=null;hostLost=false;mode='';show('home');$('room').value=room}
-function addLocal(){try{seat($('newName').value,$('newToken').value,$('newColor').value);broadcast()}catch(e){notify(e.message)}}
-function saveGame(){if(!S||mode==='client')return;const url=URL.createObjectURL(new Blob([JSON.stringify({format:'land-baron-v1',host:me,room,state:S},null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='land-baron-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-async function loadGame(file){try{need(file&&file.size<1000000,'Invalid save file');let x=JSON.parse(await file.text()),s=x.state;need(x.format==='land-baron-v1'&&s?.version===1&&Array.isArray(s.players)&&s.players.length>=2&&s.players.length<=6&&s.assets?.length===40&&player(s,x.host)&&['lobby','game','finished'].includes(s.stage)&&Number.isInteger(s.rng),'Invalid save');S=s;S.resume||={};me=x.host;room=/^[A-Z0-9]{6}$/.test(x.room)?x.room:code();localActor=me;let local=$('loadMode').value==='local';S.players.forEach(p=>p.connected=local||p.id===me);if(local){mode='local';broadcast()}else openHost()}catch(e){notify(e.message)}}
-let last=performance.now(),since=0;setInterval(()=>{let now=performance.now(),dt=now-last;last=now;if(!S||!['host','local'].includes(mode))return;since+=dt;let dirty=tick(S,dt);if(dirty||(S.stage==='game'&&since>=1000)){since=0;broadcast()}},110);
-// RENDER & UI — same public snapshot for host and clients.
-const options=(a,fn)=>a.map((v,i)=>'<option value="'+E(v)+'">'+E(fn?fn(v,i):v)+'</option>').join('');
-const colorName=(_,i)=>['Amber','Sky','Rose','Lime','Violet','Teal'][i];
-$('token').innerHTML=options(TOKENS);$('color').innerHTML=options(COLORS,colorName);$('room').value=(new URLSearchParams(location.search).get('room')||'').slice(0,6).toUpperCase();
+function nextTurn(s){
+ if(checkWin(s))return;
+ do{s.turn=(s.turn+1)%s.order.length}while(current(s).out);
+ s.turns++;s.phase='roll';s.doubles=0;s.bonus=false;
+ s.trades=s.trades.filter(t=>{try{validateTrade(s,t);return true}catch{return false}});
+ note(s,current(s).name+"'s turn.")}
+function checkWin(s,timed=false){
+ if(s.stage!=='game')return false;
+ if(live(s).length>1&&!timed)return false;
+ const ranked=[...s.players].sort((p,q)=>Number(p.out)-Number(q.out)||net(s,q)-net(s,p));
+ s.stage='finished';s.phase='finished';s.winner=ranked[0]?.id??null;s.motion=null;s.auction=null;
+ note(s,(timed?'Time is up! ':'')+ranked[0].name+' wins Land Baron!');return true}
+function resolveDebt(s){const d=s.debt;if(!d||player(s,d.from).cash<d.n)return false;pay(s,d);s.debt=null;drain(s);return true}
+function settleIfAble(s){if(s.phase==='debt'&&s.debt&&player(s,s.debt.from).cash>=s.debt.n)resolveDebt(s)}
+function drain(s){
+ if(checkWin(s))return;
+ s.phase='resolve';
+ while(s.tasks.length){
+  const t=s.tasks.shift();
+  if(t.kind==='pay'){const p=player(s,t.from);if(p.out||t.n<=0)continue;if(p.cash<t.n){s.debt=t;s.phase='debt';return}pay(s,t)}
+  else if(t.kind==='move'){if(!player(s,t.id).out){movePlayer(s,t.id,t.steps);return}}
+  else if(t.kind==='auction'){if(s.assets[t.i].owner===null){beginAuction(s,t.i);return}}
+  else if(t.kind==='bail'){const p=player(s,t.id);if(!p.out){p.jail=0;note(s,p.name+' left detention.');if(t.steps){movePlayer(s,p.id,t.steps);return}s.phase='roll';return}}
+ }
+ finish(s)}
+function land(s,id){
+ const p=player(s,id),b=BOARD[p.pos],a=s.assets[b.id],sp=s.special;
+ s.special=null;s.motion=null;
+ note(s,p.name+' landed on '+b.name+'.');
+ if(ownable(b)){
+  if(a.owner===null){s.buy=b.id;s.phase='buy';return}
+  if(a.owner!==id&&!a.m){
+   let rent=calculateRent(s,b.id);
+   if(sp==='station'&&b.type==='station')rent*=2;
+   else if(sp==='utility'&&b.type==='utility'){s.dice=rollDice(s);rent=10*(s.dice[0]+s.dice[1]);note(s,p.name+' rolled '+s.dice[0]+' + '+s.dice[1]+' for the utility.')}
+   s.tasks.unshift(payment(id,a.owner,rent,'rent'))}
+ }
+ else if(b.type==='tax')s.tasks.unshift(payment(id,null,b.price,'tax',true));
+ else if(b.type==='gotojail')sendToJail(s,id);
+ else if(b.type==='park'&&s.settings.jackpot&&s.jackpot>0){award(s,id,s.jackpot,'won the Parking jackpot:');s.jackpot=0}
+ else if(b.type==='fortune'||b.type==='fund'){drawCard(s,b.type,id);return}
+ drain(s)}
+function drawCard(s,deck,id){
+ if(!s.deck[deck].length){s.deck[deck]=shuffle(s,s.discard[deck]);s.discard[deck]=[]}
+ if(!s.deck[deck].length){drain(s);return}
+ const index=s.deck[deck].shift();s.card={deck,index,id};s.phase='card';
+ note(s,player(s,id).name+' drew: '+DECKS[deck][index].text)}
+function applyCard(s){
+ const {deck,index,id}=s.card,c=DECKS[deck][index],p=player(s,id);
+ s.card=null;if(c.kind!=='release')s.discard[deck].push(index);
+ switch(c.kind){
+  case 'cash':if(c.n>=0)award(s,id,c.n,'collected');else s.tasks.unshift(payment(id,null,-c.n,'in fees',true));break;
+  case 'to':movePlayer(s,id,(c.n-p.pos+40)%40||40);return;
+  case 'back':movePlayer(s,id,-c.n);return;
+  case 'nearest':{let n=1;while(BOARD[(p.pos+n)%40].type!==c.n)n++;s.special=c.n;movePlayer(s,id,n);return}
+  case 'jail':sendToJail(s,id);break;
+  case 'release':p.cards.push({deck,index});note(s,p.name+' kept a release card.');break;
+  case 'repair':{const n=owned(s,id).reduce((v,b)=>v+(s.assets[b.id].h===5?c.n[1]:s.assets[b.id].h*c.n[0]),0);if(n)s.tasks.unshift(payment(id,null,n,'for repairs',true));else note(s,p.name+' has no buildings to repair.');break}
+  case 'each':s.tasks.unshift(...live(s).filter(q=>q.id!==id).map(q=>c.n>0?payment(q.id,id,c.n):payment(id,q.id,-c.n)));break}
+ drain(s)}
+function beginAuction(s,i){s.buy=null;s.auction={id:s.nextAuction++,i,bid:0,bidder:null,left:15000,passed:[]};s.phase='auction';note(s,'Auction opened for '+BOARD[i].name+'.');checkAuction(s)}
+function bidders(s){const a=s.auction;return a?live(s).filter(p=>p.id!==a.bidder&&!a.passed.includes(p.id)&&p.cash>=minBid(a)):[]}
+function closeAuction(s){
+ const a=s.auction;s.auction=null;s.botMem.limits={};
+ const p=a.bidder!==null?player(s,a.bidder):null;
+ if(p&&!p.out&&p.cash>=a.bid){p.cash-=a.bid;s.assets[a.i].owner=p.id;note(s,p.name+' won '+BOARD[a.i].name+' at auction for '+money(a.bid)+'.')}
+ else note(s,BOARD[a.i].name+' received no bids and stays with the city.');
+ drain(s)}
+function checkAuction(s){if(s.auction&&!bidders(s).length)closeAuction(s)}
+function bankrupt(s){
+ const d=s.debt,p=player(s,d.from),to=d.to!==null?player(s,d.to):null,cred=to&&!to.out?to:null,list=owned(s,p.id);
+ for(const b of list){const a=s.assets[b.id];p.cash+=a.h*b.houseCost/2;a.h=0;a.owner=cred?cred.id:null;if(!cred)a.m=false}
+ if(cred){cred.cash+=p.cash;cred.cards.push(...p.cards);note(s,p.name+' is bankrupt! '+cred.name+' takes everything.')}
+ else{p.cards.forEach(c=>s.discard[c.deck].push(c.index));s.tasks.unshift(...list.map(b=>({kind:'auction',i:b.id})));note(s,p.name+' is bankrupt!'+(list.length?' The city will auction the deeds.':''))}
+ p.cash=0;p.cards=[];p.out=true;s.debt=null;
+ s.trades=s.trades.filter(t=>t.from!==p.id&&t.to!==p.id);
+ if(!checkWin(s))drain(s)}
+function tradeSide(s,id,x){
+ need(x&&Array.isArray(x.props)&&x.props.length<=28&&Number.isSafeInteger(x.cash)&&x.cash>=0&&Number.isSafeInteger(x.cards)&&x.cards>=0,'Invalid trade');
+ const p=player(s,id);
+ need(p&&!p.out&&x.cash<=p.cash&&x.cards<=p.cards.length,'Not enough cash or cards for that trade');
+ need(new Set(x.props).size===x.props.length&&x.props.every(i=>Number.isInteger(i)&&transferable(s,id,i)),'A deed in that trade is unavailable (sets with buildings cannot be traded)');
+ return {cash:x.cash,cards:x.cards,props:[...x.props]}}
+function validateTrade(s,t){need(t.from!==t.to&&player(s,t.from)&&player(s,t.to),'Invalid partner');const a=tradeSide(s,t.from,t.give),b=tradeSide(s,t.to,t.take);need(a.cash+b.cash+a.cards+b.cards+a.props.length+b.props.length>0,'That offer is empty');return {give:a,take:b}}
+function applyTrade(s,t){
+ const {give:a,take:b}=validateTrade(s,t),p=player(s,t.from),q=player(s,t.to),pc=p.cards.splice(0,a.cards),qc=q.cards.splice(0,b.cards);
+ p.cash+=b.cash-a.cash;q.cash+=a.cash-b.cash;p.cards.push(...qc);q.cards.push(...pc);
+ a.props.forEach(i=>s.assets[i].owner=q.id);b.props.forEach(i=>s.assets[i].owner=p.id);
+ note(s,p.name+' and '+q.name+' completed a trade.')}
+function start(s){
+ need(s.players.length>=2&&s.players.length<=6,'You need 2–6 players to start');
+ need(s.players.every(p=>p.connected),'Waiting for every player to connect');
+ s.stage='game';s.order=shuffle(s,s.players.map(p=>p.id));s.turn=0;s.turns=1;s.phase='roll';
+ s.players.forEach(p=>Object.assign(p,{cash:s.settings.cash,pos:0,jail:0,cards:[],out:false}));
+ for(const d in DECKS){s.deck[d]=shuffle(s,DECKS[d].map((_,i)=>i));s.discard[d]=[]}
+ if(s.settings.quick){
+  const deeds=shuffle(s,BOARD.filter(b=>b.type==='property').map(b=>b.id));
+  s.order.forEach((id,k)=>{const p=player(s,id);for(const i of deeds.slice(k*2,k*2+2)){s.assets[i].owner=id;p.cash=Math.max(0,p.cash-BOARD[i].price)}});
+  note(s,'Quick start: everyone was dealt two deeds at list price.')}
+ note(s,current(s).name+' takes the first turn.')}
+function tick(s,dt){
+ if(s.stage!=='game'||paused(s))return false;
+ s.elapsed+=dt;
+ if(s.settings.limit&&s.elapsed>=s.settings.limit*60000){checkWin(s,true);return true}
+ if(s.phase==='rolling'){
+  s.rollWait-=dt;if(s.rollWait>0)return false;
+  const p=current(s),[a,b]=s.dice,d=a===b;
+  note(s,p.name+' rolled '+a+' + '+b+(d?' (doubles!)':'.'));
+  if(p.jail){
+   s.bonus=false;
+   if(d){p.jail=0;note(s,p.name+' rolled out of detention.');movePlayer(s,p.id,a+b)}
+   else if(--p.jail===0){s.tasks.unshift(payment(p.id,null,50,'bail',true),{kind:'bail',id:p.id,steps:a+b});drain(s)}
+   else finish(s)}
+  else{
+   s.doubles=d?s.doubles+1:0;s.bonus=d;
+   if(s.doubles===3){note(s,'Three doubles in a row!');sendToJail(s,p.id);finish(s)}
+   else movePlayer(s,p.id,a+b)}
+  return true}
+ if(s.phase==='moving'&&s.motion){
+  const m=s.motion;m.wait-=dt;if(m.wait>0)return false;
+  const p=player(s,m.id);p.pos=(p.pos+m.dir+40)%40;m.left--;
+  if(m.dir===1&&p.pos===0)award(s,p.id,200+(m.left===0&&s.settings.doubleGo?200:0),'passed Gate of Dawn and collected');
+  m.wait=m.speed||115;
+  if(!m.left){s.motion=null;land(s,p.id)}
+  return true}
+ if(s.phase==='auction'&&s.auction){s.auction.left-=dt;if(s.auction.left<=0){closeAuction(s);return true}}
+ return false}
+// The only gate for changing a game. The acting player's id comes from the host (connection or bot), never from the payload.
+function action(s,id,a){
+ const p=player(s,id);need(p&&a&&typeof a.type==='string','Unknown player');need(p.connected,'You are disconnected');
+ const t=a.type;
+ if(t==='chat'){const text=String(a.text||'').trim().slice(0,180);need(text,'Type a message first');s.chat.push({name:p.name,text});s.chat=s.chat.slice(-60);return}
+ if(s.stage==='lobby'){
+  need(id===s.host,'Only the host can do that');
+  if(t==='settings'){const cash=Number(a.cash),limit=Number(a.limit);need(Number.isInteger(cash)&&cash>=100&&cash<=100000&&[0,30,60,90].includes(limit),'Starting cash must be between $100 and $100,000');s.settings={cash,limit,jackpot:a.jackpot===true,auction:a.auction===true,doubleGo:a.doubleGo===true,quick:a.quick===true};return}
+  if(t==='addbot'){seatBot(s);return}
+  if(t==='remove'){const q=player(s,String(a.id));need(q&&q.id!==s.host,'You cannot remove that seat');s.players=s.players.filter(x=>x!==q);delete s.resume[q.id];return}
+  if(t==='start'){start(s);return}
+  throw Error('Not available in the lobby')}
+ need(s.stage==='game','The game is over');
+ if(t==='botify'){need(id===s.host,'Only the host can do that');const q=player(s,String(a.id));need(q&&!q.out&&!q.connected,'That player is not disconnected');Object.assign(q,{bot:true,auto:true,connected:true});note(s,'A computer is now playing for '+q.name+'.');return}
+ need(!p.out,'You are out of the game');
+ need(!paused(s),'Paused: waiting for disconnected players');
+ const cur=current(s),active=cur.id===id,debtor=s.phase==='debt'&&s.debt?.from===id;
+ const canManage=(active&&['roll','end','buy'].includes(s.phase))||debtor,freeTurn=active&&['roll','end'].includes(s.phase);
+ const i=a.i,b=BOARD[i],asset=s.assets[i];
+ if(t==='trade'){
+  need(TRADE_PHASES.includes(s.phase),'Wait until the current action finishes');
+  const to=String(a.to),q=player(s,to);need(q&&q.connected&&!q.out&&to!==id,'Choose a valid trading partner');
+  const offer={id:s.nextTrade,from:id,to,give:a.give,take:a.take};Object.assign(offer,validateTrade(s,offer));
+  if(a.counter){const o=s.trades.find(x=>x.id===a.counter);need(o&&o.to===id&&o.from===to,'That offer is gone');s.trades=s.trades.filter(x=>x!==o)}
+  need(s.trades.length<30,'Too many open offers');
+  s.nextTrade++;s.trades.push(offer);note(s,p.name+' offered '+q.name+' a trade.');return}
+ if(t==='accept'||t==='reject'||t==='cancel'){
+  const o=s.trades.find(x=>x.id===a.id);need(o&&(t==='cancel'?o.from===id:o.to===id),'That offer is no longer available');
+  if(t==='accept'){need(TRADE_PHASES.includes(s.phase),'Wait until the current action finishes');applyTrade(s,o)}
+  else note(s,p.name+(t==='cancel'?' withdrew a trade offer.':' declined a trade offer.'));
+  s.trades=s.trades.filter(x=>x!==o);
+  if(t==='accept')settleIfAble(s);
+  return}
+ if(t==='bid'||t==='pass'){
+  need(s.phase==='auction'&&s.auction,'There is no auction right now');
+  const u=s.auction;need(!u.passed.includes(id),'You already passed on this auction');
+  if(t==='bid'){const n=Number(a.amount);need(Number.isSafeInteger(n)&&n>=minBid(u),'Bid at least '+money(minBid(u)));need(n<=p.cash,'You cannot afford that bid');u.bid=n;u.bidder=id;u.left=Math.max(u.left,8000);note(s,p.name+' bid '+money(n)+'.')}
+  else{need(u.bidder!==id,'You are the high bidder');u.passed.push(id);note(s,p.name+' passed.')}
+  checkAuction(s);return}
+ if(t==='build'||t==='sell'||t==='mortgage'||t==='unmortgage'){
+  need(canManage,'You can manage property on your own turn');need(Number.isInteger(i)&&asset?.owner===id,'That is not your deed');
+  if(t==='build'){need(freeTurn&&canBuild(s,id,i),'You cannot build there right now');buildOne(s,id,i);note(s,p.name+' built '+(asset.h===5?'a hotel':'a house')+' on '+b.name+'.')}
+  else if(t==='sell'){need(canSell(s,id,i),'Sell evenly: start with the most developed lot');const n=sellOne(s,id,i);note(s,p.name+' sold a building on '+b.name+' for '+money(n)+'.')}
+  else if(t==='mortgage'){need(canMortgage(s,id,i),'Sell the buildings in this set first');asset.m=true;p.cash+=b.mortgage;note(s,p.name+' mortgaged '+b.name+' for '+money(b.mortgage)+'.')}
+  else{const n=Math.ceil(b.mortgage*1.1);need(freeTurn&&asset.m&&p.cash>=n,'You cannot redeem that right now');asset.m=false;p.cash-=n;note(s,p.name+' redeemed '+b.name+' for '+money(n)+'.')}
+  settleIfAble(s);return}
+ if(t==='buildset'){
+  need(freeTurn,'Build on your own turn, before or after rolling');
+  const g=Number(a.g),ids=group(g);need(ids.length,'Unknown set');
+  let n=0;for(let k=0;k<ids.length;k++){const next=ids.filter(x=>canBuild(s,id,x)).sort((x,y)=>s.assets[x].h-s.assets[y].h)[0];if(next===undefined)break;buildOne(s,id,next);n++}
+  need(n,'You cannot build on that set right now');note(s,p.name+' added '+n+' building'+(n>1?'s':'')+' to the '+GROUP_NAMES[g]+' set.');return}
+ if(t==='autoraise'){need(debtor,'You do not owe anything');autoRaise(s,id,s.debt.n);settleIfAble(s);return}
+ if(t==='settle'){need(debtor,'You do not owe anything');need(p.cash>=s.debt.n,'Raise more cash first');resolveDebt(s);return}
+ if(t==='bankrupt'){need(debtor,'You do not owe anything');need(p.cash+maxRaise(s,id)<s.debt.n,'You can still raise enough: mortgage deeds or sell buildings first');bankrupt(s);return}
+ need(active,'It is not your turn');
+ if(t==='roll'){need(s.phase==='roll','You cannot roll right now');s.dice=rollDice(s);s.rollWait=650;s.phase='rolling';return}
+ if(t==='bail'){need(s.phase==='roll'&&p.jail>0,'You are not in detention');need(p.cash>=50,'You need $50 for bail');s.tasks.unshift(payment(id,null,50,'bail',true),{kind:'bail',id,steps:0});drain(s);return}
+ if(t==='release'){need(s.phase==='roll'&&p.jail>0,'You are not in detention');need(p.cards.length,'You have no release card');const c=p.cards.shift();s.discard[c.deck].push(c.index);p.jail=0;note(s,p.name+' used a release card.');return}
+ if(t==='buy'||t==='decline'){
+  need(s.phase==='buy'&&s.buy!==null,'Nothing to buy right now');
+  const k=s.buy,d=BOARD[k];need(s.assets[k].owner===null,'Already owned');
+  if(t==='buy'){need(p.cash>=d.price,'Not enough cash: mortgage something or send it to auction');p.cash-=d.price;s.assets[k].owner=id;s.buy=null;note(s,p.name+' bought '+d.name+' for '+money(d.price)+'.');drain(s)}
+  else if(s.settings.auction)beginAuction(s,k);
+  else{s.buy=null;note(s,p.name+' passed on '+d.name+'.');drain(s)}
+  return}
+ if(t==='card'){need(s.phase==='card'&&s.card?.id===id,'No card to resolve');applyCard(s);return}
+ if(t==='end'){need(s.phase==='end','Finish your move first');nextTurn(s);return}
+ throw Error('Unknown action')}
+// Raise cash with the least damage: mortgage loose deeds first, then sell buildings from the cheapest sets.
+function keepValue(s,id,b){
+ if(b.type==='property')return b.price*(monopoly(s,b.id,id)?3:1)+(group(b.group).some(k=>s.assets[k].h)?1000:0);
+ if(b.type==='station')return b.price*(0.6+0.3*owned(s,id).filter(x=>x.type==='station').length);
+ return b.price*0.7}
+function autoRaise(s,id,target){
+ const p=player(s,id),before=p.cash,mortgaged=[];let sold=0,guard=0;
+ while(p.cash<target&&guard++<300){
+  const byValue=(x,y)=>keepValue(s,id,x)-keepValue(s,id,y);
+  const m=owned(s,id).filter(b=>canMortgage(s,id,b.id)).sort(byValue)[0];
+  if(m){s.assets[m.id].m=true;p.cash+=m.mortgage;mortgaged.push(m.name);continue}
+  const h=owned(s,id).filter(b=>canSell(s,id,b.id)).sort(byValue)[0];
+  if(h){sellOne(s,id,h.id);sold++;continue}
+  break}
+ if(p.cash>before)note(s,p.name+' raised '+money(p.cash-before)+' ('+[mortgaged.length?'mortgaged '+mortgaged.join(', '):'',sold?'sold '+sold+' building'+(sold>1?'s':''):''].filter(Boolean).join('; ')+').');
+ return p.cash>=target}
+
+/* ================= BOTS: decide like a player, act through action() ================= */
+function worth(s,id,i){
+ const b=BOARD[i];let v=b.price;
+ if(b.type==='property'){
+  const others=group(b.group).filter(k=>k!==i),mine=others.filter(k=>s.assets[k].owner===id).length;
+  const rivals=new Set(others.map(k=>s.assets[k].owner).filter(o=>o!==null&&o!==id));
+  if(mine===others.length)v*=2.2;
+  else if(rivals.size===1&&others.every(k=>s.assets[k].owner!==null&&s.assets[k].owner!==id))v*=1.6;
+  else if(mine>0&&!rivals.size)v*=1.35;
+  else if(mine>0)v*=0.95}
+ else if(b.type==='station')v*=1+0.25*owned(s,id).filter(x=>x.type==='station'&&x.id!==i).length;
+ else v*=0.8;
+ return v}
+function danger(s,id){let m=0;for(const b of BOARD){if(!ownable(b))continue;const o=s.assets[b.id].owner;if(o!==null&&o!==id)m=Math.max(m,calculateRent(s,b.id,7))}return m}
+function reserve(s,id){return Math.min(700,Math.max(75,danger(s,id)*0.6))}
+function unownedCount(s){return BOARD.filter(b=>ownable(b)&&s.assets[b.id].owner===null).length}
+function setValue(g){return group(g).reduce((n,k)=>n+BOARD[k].price,0)}
+function newSets(before,after,id){return GROUP_IDS.map((ids,g)=>ids.every(k=>after[k]===id)&&!ids.every(k=>before[k]===id)?g:-1).filter(g=>g>=0)}
+const setStrength=g=>250+1.5*setValue(g);
+// How good a deal is for player id, who receives `get` from `other` and hands over `give`. Positive = worth doing.
+// Completing your own set is worth more than a rival completing theirs costs you, so fair set deals can happen.
+function dealScore(s,id,other,get,give){
+ const before=s.assets.map(a=>a.owner),after=[...before];
+ get.props.forEach(i=>after[i]=id);give.props.forEach(i=>after[i]=other);
+ const val=x=>x.cash+x.cards*40+x.props.reduce((v,i)=>v+worth(s,id,i)*(s.assets[i].m?0.55:1),0);
+ const mine=newSets(before,after,id),theirs=newSets(before,after,other);
+ const gain=val(get)+mine.reduce((n,g)=>n+1.2*setStrength(g),0);
+ const loss=val(give)*1.05+theirs.reduce((n,g)=>n+(mine.length?0.75:1)*setStrength(g),0)+(give.cash>player(s,id).cash-reserve(s,id)*0.5?150:0);
+ return gain-loss-10}
+function tradeScore(s,t){return dealScore(s,t.to,t.from,t.give,t.take)}
+function botManage(s,id){
+ const p=player(s,id),r=reserve(s,id);
+ const mort=owned(s,id).filter(b=>s.assets[b.id].m).sort((x,y)=>Number(monopoly(s,y.id,id))-Number(monopoly(s,x.id,id)));
+ for(const b of mort){const cost=Math.ceil(b.mortgage*1.1);if(p.cash-cost>=(monopoly(s,b.id,id)?r:r*1.5+150))return {id,a:{type:'unmortgage',i:b.id},delay:450}}
+ const builds=BOARD.filter(b=>canBuild(s,id,b.id)).sort((x,y)=>s.assets[x.id].h-s.assets[y.id].h||y.price-x.price);
+ for(const b of builds)if(p.cash-b.houseCost>=r)return {id,a:{type:'build',i:b.id},delay:320};
+ return null}
+// Look for a deal that completes one of this bot's sets: the rest of the set must sit with one rival.
+// Prefer a swap that also completes a set for the rival, then top up with cash so the rival gets a fair deal.
+function botOffer(s,id){
+ const p=player(s,id),mem=s.botMem.offers;
+ if(s.trades.some(t=>t.from===id))return null;
+ let best=null;
+ GROUP_IDS.forEach((ids,g)=>{
+  const missing=ids.filter(k=>s.assets[k].owner!==id);
+  if(!missing.length||missing.length===ids.length)return;
+  const owners=new Set(missing.map(k=>s.assets[k].owner));if(owners.size!==1||owners.has(null))return;
+  const o=[...owners][0],q=player(s,o);if(!q||q.out||!q.connected||!missing.every(k=>transferable(s,o,k)))return;
+  const key=id+':'+o+':'+g;if(mem[key]!==undefined&&s.turns-mem[key]<12)return;
+  const swaps=[[]];
+  GROUP_IDS.forEach((hs,h)=>{const mineH=hs.filter(k=>s.assets[k].owner===id);if(h!==g&&mineH.length&&hs.some(k=>s.assets[k].owner===o)&&hs.every(k=>s.assets[k].owner===o||s.assets[k].owner===id)&&mineH.every(k=>transferable(s,id,k)))swaps.unshift(mineH)});
+  for(const props of swaps){
+   const take={cash:0,cards:0,props:missing},base={cash:0,cards:0,props};
+   const sq=dealScore(s,o,id,base,take);
+   const give={...base,cash:sq<20?Math.ceil((20-sq)/10)*10:0};
+   if(sq>80)take.cash=Math.max(0,Math.min(q.cash,Math.floor((sq-40)/1.1/10)*10));
+   if(!give.props.length&&!give.cash)continue;
+   if(give.cash>p.cash-reserve(s,id)*0.5)continue;
+   if(dealScore(s,o,id,give,take)<=0)continue;
+   const mine=dealScore(s,id,o,take,give);
+   if(mine>0&&(!best||mine>best.score))best={score:mine,key,a:{type:'trade',to:o,give,take}}}});
+ if(!best)return null;
+ return {id,a:best.a,delay:900,after:()=>{mem[best.key]=s.turns}}}
+function botDecide(s){
+ if(s.stage!=='game'||paused(s))return null;
+ if(s.phase==='debt'&&s.debt){
+  const p=player(s,s.debt.from);if(!p.bot)return null;
+  if(p.cash>=s.debt.n)return {id:p.id,a:{type:'settle'},delay:600};
+  if(p.cash+maxRaise(s,p.id)>=s.debt.n)return {id:p.id,a:{type:'autoraise'},delay:900};
+  return {id:p.id,a:{type:'bankrupt'},delay:1200}}
+ if(s.phase==='auction'&&s.auction){
+  const u=s.auction;
+  for(const p of bidders(s)){
+   if(!p.bot)continue;
+   const key=u.id+':'+p.id;
+   if(s.botMem.limits[key]===undefined)s.botMem.limits[key]=Math.floor(Math.min(p.cash-reserve(s,p.id)*0.5,worth(s,p.id,u.i)*(0.85+rand(s)*0.3)));
+   const lim=s.botMem.limits[key],min=minBid(u);
+   if(min>lim)return {id:p.id,a:{type:'pass'},delay:550};
+   const step=u.bid<150?10:u.bid<400?20:50,want=u.bidder===null?Math.max(min,Math.round(BOARD[u.i].price*0.5/10)*10):u.bid+step;
+   return {id:p.id,a:{type:'bid',amount:Math.max(min,Math.min(lim,want))},delay:700}}
+  return null}
+ if(TRADE_PHASES.includes(s.phase))for(const t of s.trades){
+  const q=player(s,t.to);if(!q?.bot||q.out)continue;
+  let ok=false;try{validateTrade(s,t);ok=tradeScore(s,t)>0}catch{}
+  return {id:q.id,a:{type:ok?'accept':'reject',id:t.id},delay:1100}}
+ const p=current(s);if(!p?.bot)return null;
+ const id=p.id;
+ if(s.phase==='roll'){
+  const mine=s.trades.find(t=>t.from===id);if(mine)return {id,a:{type:'cancel',id:mine.id},delay:400};
+  const m=botManage(s,id);if(m)return m;
+  if(p.jail){const early=unownedCount(s)>6||danger(s,id)<150;if(early&&p.cards.length)return {id,a:{type:'release'},delay:700};if(early&&p.cash>=50+reserve(s,id)*0.5)return {id,a:{type:'bail'},delay:700}}
+  return {id,a:{type:'roll'},delay:750}}
+ if(s.phase==='buy'){const b=BOARD[s.buy],r=reserve(s,id),yes=p.cash>=b.price&&(p.cash-b.price>=r*0.6||worth(s,id,b.id)>=b.price*1.5);return {id,a:{type:yes?'buy':'decline'},delay:900}}
+ if(s.phase==='card')return {id,a:{type:'card'},delay:1400};
+ if(s.phase==='end'){const m=botManage(s,id);if(m)return m;const o=botOffer(s,id);if(o)return o;return {id,a:{type:'end'},delay:650}}
+ return null}
+// Called from the host loop. Waits a little before every move so people can follow along.
+function botStep(s,dt){
+ if(s.stage!=='game'||paused(s))return false;
+ const m=s.botMem,d=botDecide(s);
+ if(!d){m.key=null;return false}
+ const key=d.id+'|'+JSON.stringify(d.a);
+ if(m.key!==key){m.key=key;m.wait=d.delay??700;return false}
+ m.wait-=dt;if(m.wait>0)return false;
+ m.key=null;
+ try{action(s,d.id,d.a);d.after?.();m.errors=0}
+ catch(e){m.errors=(m.errors||0)+1;if(m.errors>2){m.errors=0;for(const type of ['settle','autoraise','bankrupt','card','decline','pass','end','roll']){try{action(s,d.id,{type});break}catch{}}}}
+ return true}
+/*RULES-END*/
+
+/* ================= APP STATE & NETWORK ================= */
+// Inside an embedded viewer, WebRTC and downloads are blocked: hide online play and the Save button there.
+const FRAMED=(()=>{try{return window.self!==window.top}catch{return true}})();
+let S=null,V=null,mode='',room='',me=null,peer=null,hostConn=null,links=new Map(),hostLost=false,toastTimer,modal=null,tradeDraft=null,prev=null,sideKey=null,centerCache='',tileCache=[];
+const flashes={};
+const $=id=>document.getElementById(id);
+const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function notify(text,kind=''){const el=$('toast');el.textContent=text;el.className='toast '+kind;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),4800)}
+function roomCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return [...crypto.getRandomValues(new Uint8Array(6))].map(x=>a[x%a.length]).join('')}
+function view(){const {rng,deck,discard,resume,botMem,...pub}=S;return JSON.parse(JSON.stringify(pub))}
+function broadcast(){S.revision++;V=view();render();for(const [c] of links)if(c.open)try{c.send({type:'state',state:V,room})}catch{}autosave()}
+function dispatch(id,a,c=null){try{action(S,id,a);dropRemoved();broadcast();return true}catch(e){if(c?.open)c.send({type:'error',text:e.message});else notify(e.message,'bad');return false}}
+function dropRemoved(){for(const [c,id] of links)if(!player(S,id)){try{c.send({type:'kicked'})}catch{}setTimeout(()=>{try{c.close()}catch{}},300);links.delete(c)}}
+function send(type,extra={},as=null){
+ const a={type,...extra};
+ if(mode==='client'){if(hostConn?.open&&!hostLost){hostConn.send({type:'action',action:a});return true}notify('Host connection lost. Rejoin the room.','bad');return false}
+ if(!S)return false;
+ return dispatch(mode==='local'&&as?as:actor(),a)}
+function readProfile(){return {name:$('name').value.trim(),token:$('token').value,color:$('color').value}}
+function rememberProfile(){try{localStorage.setItem('landbaron:profile',JSON.stringify(readProfile()))}catch{}}
+function createGame(kind,bots=0){
+ try{
+  const pr=readProfile();
+  if(!pr.name){need(kind!=='host','Enter your name first');pr.name='You'}
+  if(kind==='host')need(typeof Peer!=='undefined','Online play is unavailable (no internet?). Try Play vs computer or Pass & play.');
+  rememberProfile();
+  S=newState();const p=seat(S,pr.name,pr.token,pr.color);S.host=me=p.id;room=roomCode();
+  for(let k=0;k<bots;k++)seatBot(S);
+  resetView();
+  if(kind==='host')openHost();else{mode='local';broadcast()}
+ }catch(e){notify(e.message,'bad')}}
+function openHost(){
+ mode='host';hostLost=false;broadcast();
+ peer=new Peer('landbaron-'+room);notify('Opening room '+room+'…');
+ peer.on('open',()=>{notify('Room '+room+' is open. Share the code with friends.');render()});
+ peer.on('connection',attach);
+ peer.on('error',e=>notify(e.type==='unavailable-id'?'Room code '+room+' is busy. Leave and host again.':'Network: '+e.message,'bad'));
+ peer.on('disconnected',()=>{try{peer.reconnect()}catch{}})}
+function attach(c){
+ let id=null;
+ c.on('data',m=>{try{
+  need(m&&typeof m==='object','Bad request');
+  if(m.type==='hello'){
+   need(id===null,'Already joined');
+   const name=String(m.name||'').trim().slice(0,22),old=S.players.find(p=>p.name.toLowerCase()===name.toLowerCase());
+   if(old){
+    need(!old.out,'That player is out of the game');
+    need(m.resume&&m.resume===S.resume[old.id],'That name is taken. Pick another name, or rejoin from your original browser.');
+    need(!old.connected||old.auto,'That player is already connected');
+    old.connected=true;if(old.auto){old.bot=false;old.auto=false}id=old.id;note(S,old.name+' rejoined.')}
+   else{need(S.stage==='lobby','The match has started. Rejoin with your original name.');id=seat(S,name,m.token,m.color).id}
+   links.set(c,id);c.send({type:'welcome',id,room,resume:S.resume[id]});broadcast()}
+  else if(m.type==='action'){need(id!==null&&player(S,id),'Join first');dispatch(id,m.action,c)}
+ }catch(e){try{c.send({type:'error',text:e.message})}catch{}}});
+ c.on('close',()=>{if(id===null||!S)return;links.delete(c);const p=player(S,id);if(p&&!p.bot&&p.connected){p.connected=false;note(S,p.name+' disconnected.');broadcast()}});
+ c.on('error',()=>{try{c.close()}catch{}})}
+function joinRoom(){
+ try{
+  need(typeof Peer!=='undefined','Online play is unavailable. Check your internet connection.');
+  const code=$('room').value.trim().toUpperCase();need(/^[A-Z0-9]{6}$/.test(code),'Enter the 6-character room code');
+  const pr=readProfile();need(pr.name,'Enter your name first');rememberProfile();
+  try{peer?.destroy()}catch{}
+  room=code;mode='client';hostLost=false;me=null;V=null;resetView();
+  try{pr.resume=localStorage.getItem('landbaron:'+room+':'+pr.name.toLowerCase())}catch{}
+  peer=new Peer();notify('Connecting to room '+room+'…');
+  peer.on('open',()=>{
+   hostConn=peer.connect('landbaron-'+room,{reliable:true});
+   hostConn.on('open',()=>hostConn.send({type:'hello',...pr}));
+   hostConn.on('data',m=>{
+    if(!m||typeof m!=='object')return;
+    if(m.type==='welcome'){me=m.id;room=m.room;hostLost=false;try{localStorage.setItem('landbaron:'+room+':'+pr.name.toLowerCase(),m.resume)}catch{}notify('Joined room '+room+'.')}
+    else if(m.type==='state'&&me){V=m.state;render()}
+    else if(m.type==='error')notify(m.text,'bad');
+    else if(m.type==='kicked'){goHome();notify('The host removed you from the room.','bad')}});
+   hostConn.on('close',lostHost);hostConn.on('error',lostHost)});
+  peer.on('error',e=>{notify(e.type==='peer-unavailable'?'Room '+room+' was not found. Check the code; the host must keep the game open.':'Connection problem: '+e.message,'bad');if(V)lostHost()})
+ }catch(e){notify(e.message,'bad')}}
+function lostHost(){if(mode!=='client'||hostLost)return;hostLost=true;notify('The host disconnected. They must reopen the game to continue.','bad');sideKey=null;render()}
+function rejoin(){const r=room;goHome();$('room').value=r;joinRoom()}
+function share(){
+ const link=location.protocol==='file:'?'':location.origin+location.pathname+'?room='+room;
+ openModal('<h2>Invite friends</h2><p>Friends open Land Baron, enter their name and this room code, then press Join:</p><p class="code" style="font-size:30px">'+E(room)+'</p>'+(link?'<p>Or send them this link:</p><input readonly style="width:100%" value="'+E(link)+'" onclick="this.select()">':'<p class="muted tiny">Everyone needs a copy of this game file (or the same web address) and an internet connection.</p>')+'<div class="row" style="margin-top:10px"><button onclick="copyInvite()">Copy '+(link?'link':'code')+'</button></div>','invite')}
+function copyInvite(){const text=location.protocol==='file:'?room:location.origin+location.pathname+'?room='+room;try{navigator.clipboard.writeText(text).then(()=>notify('Copied: '+text),()=>notify('Copy failed; select the text instead.','bad'))}catch{notify('Copy failed; select the text instead.','bad')}}
+
+/* ================= STORAGE ================= */
+const SAVE_KEY='landbaron:autosave';let lastSave=0,saveTimer;
+function snapshot(){return {format:'land-baron-v1',host:me,room,mode,saved:Date.now(),state:S}}
+function autosave(force=false){
+ if(!S||!['host','local'].includes(mode))return;
+ try{
+  if(S.stage==='finished'){localStorage.removeItem(SAVE_KEY);return}
+  if(S.stage!=='game')return;
+  const now=Date.now();
+  if(!force&&now-lastSave<1000){clearTimeout(saveTimer);saveTimer=setTimeout(()=>autosave(true),1000);return}
+  lastSave=now;localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()))
+ }catch{}}
+function saveGame(){if(!S||mode==='client')return;const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,1)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='land-baron-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function migrate(s,host){
+ s.version=2;s.host=host;s.settings={...DEFAULT,...(s.settings||{})};s.special??=null;s.botMem={wait:0,key:null,limits:{},offers:{},errors:0,...(s.botMem||{})};
+ s.nextAuction??=1;s.turns??=0;s.rollWait??=0;s.resume??={};s.deck??={fortune:[],fund:[]};s.discard??={fortune:[],fund:[]};s.trades??=[];s.chat??=[];s.log??=[];
+ s.players.forEach(p=>{p.bot=!!p.bot;p.cards??=[]});
+ if(s.auction){s.auction.passed??=[];s.auction.id??=s.nextAuction++}
+ return s}
+function restore(x,asLocal){
+ const s=x?.state;
+ need(x&&x.format==='land-baron-v1'&&s&&[1,2].includes(s.version)&&Array.isArray(s.players)&&s.players.length>=1&&s.players.length<=6&&Array.isArray(s.assets)&&s.assets.length===40&&player(s,x.host)&&['lobby','game','finished'].includes(s.stage)&&Number.isInteger(s.rng),'That is not a valid Land Baron save');
+ if(!asLocal&&typeof Peer==='undefined'){asLocal=true;notify('Online play is unavailable, so the game continues on this device.')}
+ try{peer?.destroy()}catch{}links.clear();
+ S=migrate(s,x.host);me=x.host;room=/^[A-Z0-9]{6}$/.test(x.room)?x.room:roomCode();
+ S.players.forEach(p=>p.connected=asLocal||p.id===me||p.bot);
+ resetView();
+ if(asLocal){mode='local';broadcast()}else openHost()}
+// An online save can reopen its room (so friends rejoin) or continue on this device.
+let pendingSave=null;
+function chooseRestore(x){
+ if(x?.mode!=='host'||FRAMED){restore(x,true);return}
+ pendingSave=x;
+ openModal('<h2>Continue the online game?</h2><p>Reopen room <b class="code">'+E(x.room)+'</b> so the other players can rejoin, or keep playing everyone’s turns on this device.</p><div class="row"><button onclick="resumePending(false)">🌐 Reopen online room</button><button class="ghost" onclick="resumePending(true)">Play on this device</button></div>','restore')}
+function resumePending(local){const x=pendingSave;pendingSave=null;closeModal();try{restore(x,local)}catch(e){notify(e.message,'bad')}}
+async function loadGame(file){try{need(file&&file.size<2000000,'Choose a Land Baron save file');chooseRestore(JSON.parse(await file.text()))}catch(e){notify(e.message||'Could not read that file','bad')}}
+function continueSaved(){try{chooseRestore(JSON.parse(localStorage.getItem(SAVE_KEY)))}catch(e){notify(e.message,'bad')}}
+function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
+function refreshHome(){
+ let x=null;try{x=JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch{}
+ const box=$('resumeBox');
+ if(!x?.state?.players){box.innerHTML='';return}
+ box.innerHTML='<button class="resume" onclick="continueSaved()">↺ Continue last game<span>'+E((x.mode==='host'?'Online room ':'This device · ')+(x.mode==='host'?x.room+' · ':'')+x.state.players.map(p=>p.name).join(', ')+' · saved '+ago(x.saved))+'</span></button>'}
+
+/* ================= SOUND ================= */
+let soundOn=true,audio=null;
+try{soundOn=localStorage.getItem('landbaron:sound')!=='off'}catch{}
+function tone(freqs,dur=.08,type='sine',vol=.05){
+ if(!soundOn)return;
+ try{audio??=new AudioContext();const t=audio.currentTime;freqs.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t+i*dur);g.gain.exponentialRampToValueAtTime(.0001,t+(i+1)*dur);o.connect(g).connect(audio.destination);o.start(t+i*dur);o.stop(t+(i+1)*dur+.02)})}catch{}}
+const SFX={dice:()=>tone([300,240,320,260],.045,'square',.025),cash:()=>tone([660,990],.07,'sine',.05),pay:()=>tone([420,300],.09,'triangle',.05),jail:()=>tone([220,165],.16,'sawtooth',.025),turn:()=>tone([523,659,784],.08,'sine',.045),win:()=>tone([523,659,784,1046],.15,'sine',.05)};
+function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('landbaron:sound',soundOn?'on':'off')}catch{}renderTop()}
+
+/* ================= UI ================= */
+const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const die=n=>'<div class="die">'+[1,2,3,4,5,6,7,8,9].map(k=>'<i'+(PIPS[n].includes(k)?' class="on"':'')+'></i>').join('')+'</div>';
+const tokenOptions=(sel)=>TOKENS.map(t=>'<option'+(t===sel?' selected':'')+'>'+t+'</option>').join('');
+const colorOptions=(sel)=>COLORS.map((c,i)=>'<option value="'+c+'"'+(c===sel?' selected':'')+'>'+COLOR_NAMES[i]+'</option>').join('');
 function show(id){['home','lobby','game'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-function btn(label,type,extra={},cls=''){return '<button class="'+cls+'" onclick="send(\''+type+'\','+E(JSON.stringify(extra))+')">'+E(label)+'</button>'}
-function actor(){return mode==='local'?localActor||me:me}
-function share(){let url=location.protocol==='file:'?'Room code: '+room:location.origin+location.pathname+'?room='+room;if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>notify('Copied invite.')).catch(()=>prompt('Copy invite',url));else prompt('Copy invite',url)}
-function settings(){if(mode==='local')localActor=me;return send('settings',{cash:Number($('cash').value),limit:Number($('limit').value),jackpot:$('jackpot').checked,auction:$('auctions').checked,doubleGo:$('doubleGo').checked})}
-function launch(){if(settings())send('start')}
-let lastTurn=null,winnerShown=false,seenBankrupt=new Set();
-function render(){if(!V)return;let host=mode!=='client',p=player(V,actor()),a=current(V),pause=hostLost||mode!=='local'&&live(V).some(x=>!x.connected);$('top').innerHTML='<span class="tag">'+(mode==='local'?'Hot-seat':'Room '+E(room))+'</span>'+(mode!=='local'?'<button class="ghost" onclick="share()">Invite</button>':'')+(host?'<button class="ghost" onclick="saveGame()">Save JSON</button>':'')+(hostLost?'<button onclick="rejoin()">Reconnect</button>':'');
-if(V.stage==='lobby'){show('lobby');let s=V.settings;$('lobby').innerHTML='<h1>Game lobby</h1><div class="panel"><div class="row"><h2 class="grow">'+(mode==='local'?'Local table':'Room '+E(room))+'</h2>'+(mode!=='local'?'<button onclick="share()">Copy invite</button>':'')+'</div>'+V.players.map(x=>'<div class="player row"><span style="font-size:24px">'+x.token+'</span><i class="swatch" style="--c:'+x.color+'"></i><b class="grow">'+E(x.name)+'</b><span class="muted">'+(x.connected?'Connected':'Disconnected')+'</span></div>').join('')+(mode==='local'&&V.players.length<6?'<div class="row"><input id="newName" placeholder="Next player" maxlength="22" class="grow"><select id="newToken">'+options(TOKENS)+'</select><select id="newColor">'+options(COLORS,colorName)+'</select><button onclick="addLocal()">Add</button></div>':'')+'</div><div class="panel"><h3>House rules</h3>'+(host?'<div class="settings"><label>Starting cash <input id="cash" type="number" min="100" max="100000" value="'+s.cash+'"></label><label>Time limit <select id="limit">'+[0,30,60,90].map(n=>'<option value="'+n+'" '+(s.limit===n?'selected':'')+'>'+(!n?'None':n+' min')+'</option>').join('')+'</select></label><label><input id="jackpot" type="checkbox" '+(s.jackpot?'checked':'')+'> Parking jackpot</label><label><input id="auctions" type="checkbox" '+(s.auction?'checked':'')+'> Auctions</label><label><input id="doubleGo" type="checkbox" '+(s.doubleGo?'checked':'')+'> Double exact Gate</label></div><div class="row" style="margin-top:15px"><button onclick="launch()" '+(V.players.filter(x=>x.connected).length<2?'disabled':'')+'>Start game</button><button class="ghost" onclick="settings()">Save settings</button></div>':'<p>Starting '+money(s.cash)+' · '+(s.auction?'Auctions on':'Auctions off')+' · '+(s.limit?s.limit+' min':'No limit')+'</p><p>Waiting for the host.</p>')+'</div>';return}
-show('game');let key=V.order[V.turn];if(mode==='local'&&lastTurn!==key){lastTurn=key;localActor=key;p=player(V,actor())}let active=p&&a&&p.id===a.id&&!p.out&&!pause,phase=V.phase,manage=p&&!p.out&&!pause&&((active&&['roll','end'].includes(phase))||(phase==='debt'&&V.debt.from===p.id));let time=V.settings.limit?Math.max(0,Math.ceil((V.settings.limit*60000-V.elapsed)/1000)):0;
-let actions='',status=phase==='rolling'?'Rolling the dice…':phase==='moving'?'Traveling through the city…':phase==='end'?'Turn complete. Manage assets or end your turn.':'Roll to move.';
-if(pause)status=hostLost?'Host disconnected. Reconnect to continue.':'Paused: waiting for disconnected players.';
-else if(V.stage==='finished'){status=player(V,V.winner).name+' wins!';actions='<button onclick="standings()">Final standings</button>'}
-else if(phase==='auction'){let u=V.auction;status='Auction · '+BOARD[u.i].name+' · '+money(u.bid)+' · '+Math.ceil(u.left/1000)+'s'+(u.bidder?' · '+player(V,u.bidder).name:'');if(p&&!p.out&&p.cash>=u.bid+5)actions='<button onclick="bidUI()">Bid at least '+money(u.bid+5)+'</button>'}
-else if(phase==='debt'){status=player(V,V.debt.from).name+' owes '+money(V.debt.n)+'.';if(p?.id===V.debt.from){actions='<button onclick="assetsUI()">Raise cash</button>'+(p.cash>=V.debt.n?btn('Pay debt','settle'):'<button onclick="if(confirm(\'Declare bankruptcy?\'))send(\'bankrupt\')">Bankruptcy</button>')}}
-else if(phase==='card'){let c=V.card;status=DECKS[c.deck][c.index].text;if(active)actions=btn('Resolve card','card')}
-else if(phase==='buy'){let b=BOARD[V.buy];status=b.name+' is available for '+money(b.price)+'.';if(active)actions=(p.cash>=b.price?btn('Buy '+money(b.price),'buy'):'')+btn(V.settings.auction?'Auction':'Decline','decline')}
-else if(active&&phase==='roll'){actions=btn(p.jail?'Roll for doubles':'Roll dice','roll');if(p.jail){actions+=btn('Pay bail $50','bail');if(p.cards.length)actions+=btn('Use release card','release')}}
-else if(active&&phase==='end')actions=btn('End turn','end');
-$('board').innerHTML=BOARD.map(b=>tile(b)).join('')+'<section class="center"><div class="tag">The city awaits</div><div class="wordmark">LAND BARON</div><div class="turn">'+(a?E(a.name)+' · '+E(a.token):'')+'</div><div class="dice '+(phase==='rolling'?'rolling':'')+'">'+V.dice.map(n=>'<div class="die">'+String.fromCharCode(9855+n)+'</div>').join('')+'</div><div class="row" style="justify-content:center">'+actions+'</div><div class="status">'+E(status)+'</div><div class="tag">'+(V.settings.limit?Math.floor(time/60)+':'+String(time%60).padStart(2,'0')+' left · ':'')+(V.settings.jackpot?'Parking '+money(V.jackpot)+' · ':'')+'Bank '+inventory(V).houses+' houses / '+inventory(V).hotels+' hotels</div></section>';
-let local=mode==='local'?'<label class="row">Act as <select onchange="localActor=this.value;render()">'+V.players.filter(x=>!x.out).map(x=>'<option value="'+E(x.id)+'" '+(x.id===actor()?'selected':'')+'>'+E(x.name)+'</option>').join('')+'</select></label>':'';
-let trades=V.trades.filter(t=>t.from===actor()||t.to===actor()).map(t=>'<div class="trade"><b>'+E(player(V,t.from).name)+' ⇄ '+E(player(V,t.to).name)+'</b><div class="tiny">Offers: '+E(describe(t.give))+'<br>Requests: '+E(describe(t.take))+'</div><div class="row">'+(t.to===actor()?btn('Accept','accept',{id:t.id})+btn('Reject','reject',{id:t.id},'ghost')+'<button class="ghost" onclick="tradeUI('+t.id+')">Counter</button>':btn('Cancel','cancel',{id:t.id},'ghost'))+'</div></div>').join('');
-let oldChat=$('chatInput')?.value||'',wasFocus=document.activeElement?.id==='chatInput';$('side').innerHTML='<section class="panel"><h3>Players</h3>'+local+V.players.map(x=>'<div class="player '+(x.id===a?.id?'current ':'')+(x.out?'out':'')+'"><div class="row"><i class="swatch" style="--c:'+x.color+'"></i><b>'+x.token+' '+E(x.name)+'</b><b class="cash">'+money(x.cash)+'</b></div><div class="muted tiny">Net worth '+money(net(V,x))+' · '+x.cards.length+' release cards · '+(x.out?'Bankrupt':!x.connected?'Disconnected':x.jail?'Detained':x.id===a?.id?'Current turn':'Connected')+'</div><div class="deeds">'+owned(V,x.id).sort((b,c)=>(b.group??99)-(c.group??99)).map(b=>'<button class="deed '+(V.assets[b.id].m?'m':'')+'" style="--group:'+(GROUPS[b.group]||'#a8c3be')+'" onclick="inspect('+b.id+')">'+E(b.name)+'</button>').join('')+'</div></div>').join('')+'<div class="row">'+(manage?'<button onclick="assetsUI()">Manage properties</button>':'')+(!pause&&p&&!p.out&&['roll','end','debt','buy','card'].includes(phase)?'<button class="ghost" onclick="tradeUI()">Trade</button>':'')+'</div>'+trades+'</section><section class="panel"><h3>Activity</h3><div class="log">'+V.log.map(t=>'<div>'+E(t)+'</div>').join('')+'</div></section><section class="panel"><h3>Table chat</h3><div class="log">'+V.chat.slice(-15).map(c=>'<div><b>'+E(c.name)+':</b> '+E(c.text)+'</div>').join('')+'</div><form class="row" onsubmit="event.preventDefault();let v=$(\'chatInput\').value;$(\'chatInput\').value=\'\';send(\'chat\',{text:v})"><input class="grow" id="chatInput" maxlength="180" placeholder="Message…" value="'+E(oldChat)+'"><button>Send</button></form></section>';if(wasFocus)$('chatInput').focus();if(modalId!==null&&!$('modal').classList.contains('hidden')){if(modalId===-1)assetsUI();else inspect(modalId)}let fallen=V.players.find(x=>x.out&&!seenBankrupt.has(x.id));if(fallen){seenBankrupt.add(fallen.id);if(V.stage!=='finished')openModal('<h2>Bankruptcy</h2><p>'+E(fallen.name)+' has left the match. Remaining assets were transferred or returned to the bank.</p>')}if(V.stage==='finished'&&!winnerShown){winnerShown=true;standings()}}
-function tile(b){let i=b.id,[r,c]=i<=10?[11,11-i]:i<=20?[21-i,1]:i<=30?[1,i-19]:[i-29,11],a=V.assets[i],owner=player(V,a.owner),tokens=V.players.filter(p=>!p.out&&p.pos===i).map(p=>'<span class="token" title="'+E(p.name)+'" style="--c:'+p.color+'">'+p.token+'</span>').join('');return '<button class="tile '+(b.type==='property'?'prop ':'')+(i%10===0?'corner':'')+'" style="grid-row:'+r+';grid-column:'+c+';--group:'+GROUPS[b.group]+';--owner:'+(owner?.color||'transparent')+'" onclick="inspect('+i+')">'+(b.type==='property'?'<span class="stripe"></span>':'<span class="symbol">'+E(b.icon)+'</span>')+E(b.name)+(b.price?'<span class="price">'+money(b.price)+'</span>':'')+(owner?'<span class="owner"></span>':'')+(a.m?'<span class="buildings">M</span>':a.h?'<span class="buildings">'+(a.h===5?'▣':'▥'.repeat(a.h))+'</span>':'')+'<span class="tokens">'+tokens+'</span></button>'}
-function openModal(html,id=null){modalId=id;$('modalbody').innerHTML=html+'<div style="margin-top:16px"><button class="ghost" onclick="closeModal()">Close</button></div>';$('modal').classList.remove('hidden')}
-function closeModal(){modalId=null;$('modal').classList.add('hidden')}
-function legalManage(id){return !hostLost&&V.stage==='game'&&!(mode!=='local'&&live(V).some(x=>!x.connected))&&(current(V)?.id===id&&['roll','end'].includes(V.phase)||V.phase==='debt'&&V.debt.from===id)}
-function propertyActions(i){let b=BOARD[i],a=V.assets[i],id=actor(),p=player(V,id);if(!p||a.owner!==id||!legalManage(id))return '';let debt=V.phase==='debt';return '<div class="row">'+(!debt&&canBuild(V,id,i)?btn(a.h===4?'Build hotel':'Build house','build',{i}):'')+(canSell(V,id,i)?btn('Sell building','sell',{i},'ghost'):'')+(canMortgage(V,id,i)?btn('Mortgage '+money(b.mortgage),'mortgage',{i},'ghost'):'')+(!debt&&a.m&&p.cash>=Math.ceil(b.mortgage*1.1)?btn('Unmortgage '+money(Math.ceil(b.mortgage*1.1)),'unmortgage',{i}):'')+'</div>'}
-function inspect(i){let b=BOARD[i],a=V.assets[i],owner=player(V,a.owner);openModal('<h2 style="border-top:7px solid '+(GROUPS[b.group]||'#88aca2')+';padding-top:12px">'+E(b.name)+'</h2><p>Type: '+E(b.type)+(ownable(b)?' · Price '+money(b.price)+' · Mortgage '+money(b.mortgage):'')+'</p>'+(ownable(b)?'<p>Owner: '+E(owner?.name||'Bank')+' · '+(a.m?'Mortgaged':a.h===5?'Hotel':a.h+' houses')+'</p><table><tr><td>Current rent</td><td>'+money(calculateRent(V,i))+'</td></tr>'+(b.type==='property'?b.rent.map((n,j)=>'<tr><td>'+['Base','1 house','2 houses','3 houses','4 houses','Hotel'][j]+'</td><td>'+money(n)+'</td></tr>').join('')+'<tr><td>Building cost</td><td>'+money(b.houseCost)+'</td></tr>':b.type==='station'?'<tr><td>Station rent (1 / 2 / 3 / 4)</td><td>$25 / $50 / $100 / $200</td></tr>':'<tr><td>Utility rent</td><td>4× / 10× dice</td></tr>')+'</table>'+propertyActions(i):'<p>Special city space.</p>'),i)}
-function assetsUI(){let p=player(V,actor());openModal('<h2>Manage '+E(p.name)+'’s portfolio</h2><p>'+money(p.cash)+' cash available</p>'+owned(V,p.id).map(b=>'<div class="trade"><b>'+E(b.name)+'</b> · '+(V.assets[b.id].m?'Mortgaged':V.assets[b.id].h===5?'Hotel':V.assets[b.id].h+' houses')+propertyActions(b.id)+'</div>').join('')+'<p class="muted">Click a deed on the board for rent details. Actions refresh automatically.</p>',-1)}
-function bidUI(){let u=V.auction;if(!u)return;openModal('<h2>Bid for '+E(BOARD[u.i].name)+'</h2><input id="bid" type="number" min="'+(u.bid+5)+'" max="'+player(V,actor()).cash+'" value="'+(u.bid+5)+'"><button onclick="send(\'bid\',{amount:Number($(\'bid\').value)});closeModal()">Place bid</button>')}
-function describe(x){return [money(x.cash),x.cards+' cards',...x.props.map(i=>BOARD[i].name)].join(' · ')}
-function tradeUI(counter=null,partner=null){let id=actor(),people=live(V).filter(p=>p.id!==id),original=V.trades.find(t=>t.id===counter);partner=original?.from||partner||people[0]?.id;if(!partner)return;tradeDraft={counter,partner};let give=original?.take||{cash:0,cards:0,props:[]},take=original?.give||{cash:0,cards:0,props:[]};function column(who,prefix,values){let p=player(V,who);return '<div><h3>'+E(p.name)+'</h3><label>Cash <input id="'+prefix+'Cash" type="number" min="0" max="'+p.cash+'" value="'+values.cash+'"></label><label>Release cards <input id="'+prefix+'Cards" type="number" min="0" max="'+p.cards.length+'" value="'+values.cards+'"></label>'+owned(V,who).filter(b=>transferable(V,who,b.id)).map(b=>'<label><input type="checkbox" name="'+prefix+'" value="'+b.id+'" '+(values.props.includes(b.id)?'checked':'')+'> '+E(b.name)+(V.assets[b.id].m?' (mortgaged)':'')+'</label>').join('')+'</div>'}
-openModal('<h2>'+(counter?'Counteroffer':'Propose trade')+'</h2><label>Partner <select onchange="tradeUI(null,this.value)" '+(counter?'disabled':'')+'>'+people.map(p=>'<option value="'+E(p.id)+'" '+(p.id===partner?'selected':'')+'>'+E(p.name)+'</option>').join('')+'</select></label><div class="cols">'+column(id,'give',give)+column(partner,'take',take)+'</div><button onclick="submitTrade()">Send offer</button>')}
-function submitTrade(){let read=prefix=>({cash:Number($(prefix+'Cash').value),cards:Number($(prefix+'Cards').value),props:[...document.querySelectorAll('[name='+prefix+']:checked')].map(x=>Number(x.value))});send('trade',{to:tradeDraft.partner,counter:tradeDraft.counter,give:read('give'),take:read('take')});closeModal()}
-function standings(){let ranked=[...V.players].sort((p,q)=>Number(p.out)-Number(q.out)||net(V,q)-net(V,p));openModal('<h2>Final standings</h2>'+ranked.map((p,i)=>'<div class="player row"><b>'+(i+1)+'. '+p.token+' '+E(p.name)+'</b><span class="grow">'+(p.id===V.winner?'Winner':p.out?'Bankrupt':'Survived')+'</span><b>'+money(net(V,p))+'</b></div>').join('')+'<p>Net worth = cash + deed equity + original building cost.</p>')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-</script></body></html>
+function resetView(){prev=null;sideKey=null;centerCache='';tileCache=[];$('board').innerHTML='';closeModal()}
+function actor(){if(mode!=='local'||!V||V.stage!=='game')return me;if(V.phase==='debt'&&V.debt)return V.debt.from;return current(V)?.id??me}
+function isPaused(){return hostLost||(!!V&&paused(V))}
+function humanActor(){if(!V||V.stage!=='game')return null;const p=player(V,actor());return p&&!p.bot&&!p.out&&!isPaused()?p:null}
+function controls(id){const p=V&&player(V,id);return !!p&&!p.bot&&(mode==='local'||id===me)}
+function tradeHumans(){if(!V||V.stage!=='game')return [];return live(V).filter(p=>controls(p.id))}
+function legalManage(id){return !isPaused()&&V.stage==='game'&&(current(V)?.id===id&&['roll','end','buy'].includes(V.phase)||V.phase==='debt'&&V.debt?.from===id)}
+function act(label,type,extra={},o={}){return '<button class="'+(o.cls||'')+'" data-act="'+type+'" data-x="'+E(JSON.stringify(extra))+'"'+(o.as?' data-as="'+E(o.as)+'"':'')+(o.primary?' data-primary':'')+(o.key?' data-key="'+o.key+'"':'')+(o.close?' data-close':'')+(o.confirm?' data-confirm="'+E(o.confirm)+'"':'')+(o.disabled?' disabled':'')+(o.title?' title="'+E(o.title)+'"':'')+'>'+E(label)+'</button>'}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
+ const go=()=>send(b.dataset.act,JSON.parse(b.dataset.x||'{}'),b.dataset.as||null);
+ if(b.dataset.confirm){ask(b.dataset.confirm,b.textContent,go);return}
+ if(b.dataset.close!==undefined)closeModal();
+ go()});
+// In-page replacement for confirm(), which sandboxed viewers ignore.
+let askYes=null;
+function ask(text,yes,onYes){askYes=onYes;openModal('<h2>Are you sure?</h2><p>'+E(text)+'</p><button class="danger" onclick="const f=askYes;askYes=null;closeModal();f&&f()">'+E(yes)+'</button>','ask')}
+let topCache='';
+function renderTop(){
+ const inGame=!!V,owner=mode==='host'||mode==='local';
+ const html=(inGame?(mode==='local'?'<span class="tag">This device</span>':'<span class="tag">Room '+E(room)+'</span><button class="ghost" onclick="share()">Invite</button>'):'')+
+  '<button class="ghost" onclick="rulesUI()">? Rules</button><button class="ghost" onclick="toggleSound()" title="Sound on/off">'+(soundOn?'🔊':'🔇')+'</button>'+
+  (inGame&&owner&&V.stage==='game'&&!FRAMED?'<button class="ghost" onclick="saveGame()" title="Download a save file">Save</button>':'')+
+  (hostLost?'<button onclick="rejoin()">Reconnect</button>':'')+
+  (inGame||mode?'<button class="ghost" onclick="leave()">Leave</button>':'');
+ if(html!==topCache){topCache=html;$('top').innerHTML=html}}
+function render(){
+ renderTop();
+ if(!V)return;
+ if(V.stage==='lobby'){show('lobby');renderLobby();prev=V;return}
+ show('game');effects();renderBoard();renderSide();prev=V}
 
+/* ---- lobby ---- */
+const checkbox=(id,key,label)=>'<label><input id="'+id+'" type="checkbox"'+(V.settings[key]?' checked':'')+' onchange="applySettings()"> '+label+'</label>';
+function renderLobby(){
+ const s=V.settings,host=mode!=='client',local=mode==='local',full=V.players.length>=6;
+ let h='<h1>Game lobby</h1><div class="panel"><div class="row"><h2 class="grow">'+(local?'Players':'Room <span class="code">'+E(room)+'</span>')+'</h2>'+(!local?'<button onclick="share()">Copy invite</button>':'')+'</div>';
+ if(!local)h+='<p class="muted tiny">Friends enter the room code on the home screen, or open your invite link. You can also fill seats with computer players.</p>';
+ h+=V.players.map(x=>'<div class="player row" style="--c:'+x.color+'"><span class="bigtoken">'+x.token+'</span><b class="grow">'+E(x.name)+(x.id===me?' <span class="badge">you</span>':'')+(x.bot?' <span class="badge">🤖 computer</span>':'')+'</b><span class="muted tiny">'+(x.bot||local?'Ready':x.connected?'Connected':'Disconnected')+'</span>'+(host&&x.id!==V.host?act('✕','remove',{id:x.id},{cls:'ghost small',title:'Remove'}):'')+'</div>').join('');
+ if(host&&!full){
+  const usedT=V.players.map(p=>p.token),usedC=V.players.map(p=>p.color);
+  h+='<div class="row addrow">'+(local?'<input id="newName" placeholder="Add a player on this device" maxlength="22" class="grow" onkeydown="if(event.key===\'Enter\')addLocal()"><select id="newToken">'+tokenOptions(TOKENS.find(t=>!usedT.includes(t)))+'</select><select id="newColor">'+colorOptions(COLORS.find(c=>!usedC.includes(c)))+'</select><button class="ghost" onclick="addLocal()">Add player</button>':'')+act('🤖 Add computer','addbot',{},{cls:'ghost'})+'</div>'}
+ h+='</div><div class="panel"><h3>House rules</h3>';
+ if(host){
+  h+='<div class="settings"><label>Starting cash <input id="cash" type="number" min="100" max="100000" step="100" value="'+s.cash+'" onchange="applySettings()"></label><label>Time limit <select id="limit" onchange="applySettings()">'+[0,30,60,90].map(n=>'<option value="'+n+'"'+(s.limit===n?' selected':'')+'>'+(n?n+' min':'None')+'</option>').join('')+'</select></label>'+
+   checkbox('auctions','auction','Auction deeds nobody buys')+checkbox('quick','quick','Quick start: deal 2 deeds each')+checkbox('jackpot','jackpot','Parking jackpot (taxes &amp; fines)')+checkbox('doubleGo','doubleGo','$400 for landing exactly on Gate')+'</div>'+
+   '<div class="row" style="margin-top:16px"><button class="big" onclick="launch()"'+(V.players.length<2?' disabled':'')+'>Start game ▶</button><span class="muted tiny">'+(V.players.length<2?'Add at least one more player or computer.':V.players.length+' players ready. Turn order is random.')+'</span></div>'}
+ else h+='<p>Starting cash '+money(s.cash)+' · '+(s.auction?'Auctions on':'Auctions off')+' · '+(s.limit?s.limit+' min limit':'No time limit')+(s.quick?' · Quick start':'')+(s.jackpot?' · Parking jackpot':'')+'</p><p class="muted">Waiting for the host to start…</p>';
+ $('lobby').innerHTML=h+'</div>';
+ if(local&&document.activeElement===document.body)$('newName')?.focus()}
+function applySettings(){if(!$('cash'))return true;return send('settings',{cash:Math.round(Number($('cash').value)),limit:Number($('limit').value),jackpot:$('jackpot').checked,auction:$('auctions').checked,doubleGo:$('doubleGo').checked,quick:$('quick').checked})}
+function launch(){if(applySettings())send('start')}
+function addLocal(){try{seat(S,$('newName').value,$('newToken').value,$('newColor').value);broadcast();$('newName')?.focus()}catch(e){notify(e.message,'bad')}}
 
+/* ---- board ---- */
+function tileParts(b,cur){
+ const i=b.id,[r,c]=i<=10?[11,11-i]:i<=20?[21-i,1]:i<=30?[1,i-19]:[i-29,11],a=V.assets[i],owner=player(V,a.owner);
+ const style='grid-row:'+r+';grid-column:'+c+';--group:'+(GROUPS[b.group]||'transparent')+';--owner:'+(owner?.color||'transparent');
+ const cls='tile'+(b.type==='property'?' prop':'')+(i%10===0?' corner':'')+(owner?' owned':'')+(cur&&!cur.out&&cur.pos===i&&V.stage==='game'?' here':'');
+ let sub='';
+ if(ownable(b)){if(owner&&a.m)sub='<span class="price mort">mortgaged</span>';else if(owner)sub='<span class="price rent">'+(b.type==='utility'?(utilityCount(V,owner.id)===2?'10×':'4×')+' dice':money(calculateRent(V,i)))+'</span>';else sub='<span class="price">'+money(b.price)+'</span>'}
+ else if(b.type==='tax')sub='<span class="price">Pay '+money(b.price)+'</span>';
+ else if(b.type==='go')sub='<span class="price">Collect $200</span>';
+ else if(b.type==='park'&&V.settings.jackpot)sub='<span class="price rent" style="--owner:#f3d58a">'+money(V.jackpot)+'</span>';
+ const bld=a.h===5?'<i class="hotel"></i>':'<i class="house"></i>'.repeat(a.h);
+ const tokens=V.players.filter(p=>!p.out&&p.pos===i).map(p=>{const jailed=p.jail&&i===10;return '<span class="token'+(V.motion?.id===p.id?' moving':'')+(jailed?' jailed':'')+'" title="'+E(p.name+(jailed?' (detained)':''))+'" style="--c:'+p.color+'">'+p.token+'</span>'}).join('');
+ return [cls,style,(b.type==='property'?'<span class="stripe">'+bld+'</span>':'<span class="symbol">'+E(b.icon)+'</span>')+'<span class="tname">'+E(b.name)+'</span>'+sub+(tokens?'<span class="tokens">'+tokens+'</span>':'')]}
+function renderBoard(){
+ const board=$('board'),cur=current(V);
+ if(!board.firstChild){board.innerHTML=BOARD.map(b=>'<button class="tile" id="t'+b.id+'" onclick="inspect('+b.id+')" aria-label="'+E(b.name)+'"></button>').join('')+'<section class="center" id="center"></section>';tileCache=[];centerCache=''}
+ for(const b of BOARD){const [cls,style,html]=tileParts(b,cur),key=cls+style+html;if(tileCache[b.id]!==key){tileCache[b.id]=key;const el=$('t'+b.id);el.className=cls;el.style.cssText=style;el.innerHTML=html}}
+ const html=centerHTML();if(html!==centerCache){centerCache=html;$('center').innerHTML=html}
+ updateClock()}
+function updateClock(){
+ const u=V.auction,bar=$('atimer'),txt=$('atext');
+ if(u&&bar){bar.style.width=Math.max(0,Math.min(100,u.left/150))+'%';txt.textContent=Math.max(0,Math.ceil(u.left/1000))+'s left'}
+ const clock=$('clock');if(clock&&V.settings.limit){const t=Math.max(0,Math.ceil((V.settings.limit*60000-V.elapsed)/1000));clock.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' left · '}}
+const waiting=(p,what)=>p?(p.bot?p.name+' '+(what||'is thinking')+'…':'Waiting for '+p.name+'…'):'';
+function deedMini(b,forId){
+ let body;
+ if(b.type==='property')body='<div class="drow"><span>Rent</span><b>'+money(b.rent[0])+'</b></div><div class="drow"><span>With full set</span><b>'+money(b.rent[0]*2)+'</b></div>'+[1,2,3,4].map(k=>'<div class="drow extra"><span>'+k+' house'+(k>1?'s':'')+'</span><b>'+money(b.rent[k])+'</b></div>').join('')+'<div class="drow"><span>Hotel</span><b>'+money(b.rent[5])+'</b></div><div class="drow"><span>Each house / hotel</span><b>'+money(b.houseCost)+'</b></div>';
+ else if(b.type==='station')body='<div class="drow"><span>1 terminal</span><b>$25</b></div><div class="drow extra"><span>2 terminals</span><b>$50</b></div><div class="drow extra"><span>3 terminals</span><b>$100</b></div><div class="drow"><span>4 terminals</span><b>$200</b></div>';
+ else body='<div class="drow"><span>Own 1 utility</span><b>4× dice</b></div><div class="drow"><span>Own both</span><b>10× dice</b></div>';
+ let info='';
+ if(b.type==='property'&&forId){const ids=group(b.group).filter(k=>k!==b.id),mine=ids.filter(k=>V.assets[k].owner===forId).length,taken=ids.filter(k=>V.assets[k].owner!==null&&V.assets[k].owner!==forId).length;info='<div class="setinfo">'+(mine===ids.length?'★ Completes your set!':'Set: you own '+mine+' of '+(ids.length+1)+(taken?' · '+taken+' owned by rivals':''))+'</div>'}
+ return '<div class="deedcard"><div class="dhead" style="--group:'+(GROUPS[b.group]||'#a8c3be')+'">'+E(b.name)+'<small>'+(b.type==='property'?GROUP_NAMES[b.group]+' set':b.type==='station'?'Terminal':'Utility')+' · '+money(b.price)+'</small></div><div class="dbody">'+body+info+'</div></div>'}
+function auctionHTML(){
+ const u=V.auction,b=BOARD[u.i],lead=player(V,u.bidder),min=minBid(u);
+ let h=deedMini(b)+'<div class="auction"><div class="bidline">'+(lead?'High bid <b>'+money(u.bid)+'</b> · '+E(lead.token+' '+lead.name):'No bids yet · opens at '+money(min))+'</div><div class="timer"><i id="atimer"></i></div><div class="tiny" id="atext"></div>';
+ const rows=live(V).filter(p=>controls(p.id));
+ h+=rows.map(p=>{
+  let row='<div class="bidrow"><span class="who">'+p.token+' '+E(p.name)+' <span class="tiny">'+money(p.cash)+'</span></span>';
+  if(u.passed.includes(p.id))row+='<span class="tiny">passed</span>';
+  else if(u.bidder===p.id)row+='<span class="lead">★ leading</span>';
+  else{const amounts=u.bidder===null?[10,50,100]:[u.bid+10,u.bid+50,u.bid+100];row+=amounts.map(n=>act(money(n),'bid',{amount:n},{as:p.id,cls:'small',disabled:n>p.cash})).join('')+act('Pass','pass',{},{as:p.id,cls:'ghost small'})}
+  return row+'</div>'}).join('');
+ if(!rows.length)h+='<div class="tiny">Everyone bids at once; the highest bid when the timer ends wins.</div>';
+ return h+'</div>'}
+function debtHTML(){
+ const d=V.debt,p=player(V,d.from),to=d.to!==null?player(V,d.to):null,raise=maxRaise(V,p.id),mine=controls(p.id)&&!isPaused();
+ let h='<div class="debt"><b>'+E(p.token+' '+p.name)+'</b> owes <b>'+money(d.n)+'</b>'+(d.why?' '+E(d.why):'')+' to '+E(to?to.name:'the city')+'<div class="tiny">Cash '+money(p.cash)+' · can raise up to '+money(raise)+' more</div></div>';
+ if(mine){
+  if(p.cash>=d.n)h+='<div class="actions">'+act('Pay '+money(d.n),'settle',{},{primary:1})+'</div>';
+  else if(p.cash+raise>=d.n)h+='<div class="actions">'+act('⚡ Raise '+money(d.n-p.cash)+' & pay','autoraise',{},{primary:1})+'<button class="ghost" onclick="assetsUI()">Choose what to sell</button></div><div class="hint">Auto-raise mortgages your least valuable deeds first, then sells buildings.</div>';
+  else h+='<div class="actions">'+act('Declare bankruptcy','bankrupt',{},{cls:'danger',confirm:'Declare bankruptcy? Everything you own goes to '+(to?to.name:'the city')+'.'})+'</div><div class="hint">Even selling everything would not cover this debt.</div>'}
+ else h+='<div class="status">'+E(waiting(p,'is raising cash'))+'</div>';
+ return h}
+function centerHTML(){
+ const cur=current(V),ctl=humanActor(),active=!!ctl&&ctl.id===cur?.id,ph=V.phase;
+ let panel='',actions='',status='';
+ if(V.stage==='finished'){const w=player(V,V.winner);panel='<div class="winner">🏆 '+E(w?w.token+' '+w.name:'')+' wins!</div>';actions='<button onclick="standings()">Final standings</button><button class="ghost" onclick="goHome()">New game</button>'}
+ else if(isPaused()){
+  const gone=live(V).filter(p=>!p.connected);
+  status=hostLost?'The host disconnected. Press Reconnect at the top when the host is back.':'Paused: waiting for '+gone.map(p=>p.name).join(', ')+' to reconnect.';
+  if(mode==='host')actions=gone.map(p=>act('🤖 Let computer play for '+p.name,'botify',{id:p.id},{cls:'ghost'})).join('')}
+ else switch(ph){
+  case 'roll':
+   if(active){
+    if(ctl.jail){status='You are in detention ('+ctl.jail+' tr'+(ctl.jail>1?'ies':'y')+' left). Roll doubles, pay $50, or use a release card.';actions=act('🎲 Roll for doubles','roll',{},{primary:1})+act('Pay $50 bail','bail',{},{cls:'ghost',disabled:ctl.cash<50})+(ctl.cards.length?act('Use release card','release',{},{cls:'ghost'}):'')}
+    else{actions=act('🎲 Roll dice','roll',{},{primary:1});status=V.doubles?'Doubles! Roll again.':(mode==='local'&&tradeHumans().length>1?ctl.name+', your turn.':'Your turn.')}}
+   else status=waiting(cur);
+   break;
+  case 'rolling':status=cur.name+' is rolling…';break;
+  case 'moving':status=cur.name+' is moving…';break;
+  case 'buy':{
+   const b=BOARD[V.buy];panel=deedMini(b,cur.id);
+   if(active){actions=act('Buy for '+money(b.price),'buy',{},{key:'b',disabled:ctl.cash<b.price})+act(V.settings.auction?'Auction it':'Pass','decline',{},{cls:'ghost',key:'a'})+(ctl.cash<b.price?'<button class="ghost" onclick="assetsUI()">Raise cash</button>':'');status=ctl.cash<b.price?'Not enough cash. Mortgage something, or let it go to auction.':V.settings.auction?'Buy it, or everyone bids for it in an auction.':'Buy it, or pass.'}
+   else status=waiting(cur,'is deciding on '+b.name);
+   break}
+  case 'card':{const c=DECKS[V.card.deck][V.card.index];panel='<div class="gcard '+V.card.deck+'"><div class="gdeck">'+(V.card.deck==='fortune'?'✧ Fortune':'✦ Community Fund')+'</div><p>'+E(c.text)+'</p></div>';if(active)actions=act('OK','card',{},{primary:1});else status=waiting(cur,'is reading a card');break}
+  case 'auction':panel=auctionHTML();break;
+  case 'debt':panel=debtHTML();break;
+  case 'end':
+   if(active){const canB=BOARD.some(b=>canBuild(V,ctl.id,b.id));actions=(canB?'<button class="ghost" onclick="assetsUI()">🏠 Build</button>':'')+act('End turn','end',{},{primary:1});status=canB?'You own a full set: build houses before you end your turn.':'Build, mortgage or trade, then end your turn.'}
+   else status=waiting(cur,'is finishing up');
+   break;
+  default:status='…'}
+ const keys=ph==='buy'&&active?'<div class="hint"><kbd>B</kbd> buy · <kbd>A</kbd> '+(V.settings.auction?'auction':'pass')+'</div>':actions.includes('data-primary')?'<div class="hint"><kbd>Space</kbd> to continue</div>':'';
+ const dice=(ph==='rolling'?[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)]:V.dice).map(die).join('');
+ const stock=inventory(V);
+ return '<div class="cin"><div class="wordmark">LAND BARON</div>'+(cur&&V.stage==='game'?'<div class="turn" style="--c:'+cur.color+'"><span>'+cur.token+'</span>'+E(cur.name)+(cur.bot?' 🤖':'')+'</div>':'')+
+  '<div class="dice'+(ph==='rolling'?' rolling':'')+'">'+dice+'</div>'+panel+(actions?'<div class="actions">'+actions+'</div>':'')+keys+(status?'<div class="status">'+E(status)+'</div>':'')+
+  '<div class="recent">'+V.log.slice(0,3).map(t=>'<div>'+E(t)+'</div>').join('')+'</div>'+
+  '<div class="tag foot"><span id="clock"></span>'+(V.settings.jackpot?'Jackpot '+money(V.jackpot)+' · ':'')+'Bank: '+stock.houses+' houses · '+stock.hotels+' hotels</div></div>'}
+
+/* ---- side panel ---- */
+function playerCard(x,cur){
+ const now=Date.now(),f=flashes[x.id],delta=f&&f.until>now&&f.d?'<span class="delta '+(f.d>0?'up':'down')+'">'+(f.d>0?'+':'−')+money(Math.abs(f.d))+'</span>':'';
+ const state=x.out?'Bankrupt':!x.connected?'Disconnected':x.jail?'In detention':x.id===cur?.id?'Playing':'';
+ const chips=owned(V,x.id).sort((b,c)=>(b.group??99)-(c.group??99)||b.id-c.id).map(b=>'<button class="chip'+(V.assets[b.id].m?' m':'')+'" style="--group:'+(GROUPS[b.group]||'#a8c3be')+'" onclick="inspect('+b.id+')" title="'+E(b.name)+'">'+E(b.name)+(V.assets[b.id].h?' '+(V.assets[b.id].h===5?'🏨':'🏠'+V.assets[b.id].h):'')+'</button>').join('');
+ return '<div class="player'+(x.id===cur?.id?' current':'')+(x.out?' out':'')+'" style="--c:'+x.color+'"><div class="row"><span class="ptoken">'+x.token+'</span><b>'+E(x.name)+'</b>'+(x.id===me&&mode!=='local'?'<span class="badge">you</span>':'')+(x.bot?'<span class="badge" title="Computer player">🤖</span>':'')+'<b class="cash">'+money(x.cash)+delta+'</b></div><div class="muted tiny">'+[state,'worth '+money(net(V,x)),x.cards.length?'🎫 '+x.cards.length+' release card'+(x.cards.length>1?'s':''):''].filter(Boolean).join(' · ')+'</div>'+(chips?'<div class="deeds">'+chips+'</div>':'')+'</div>'}
+function describe(x){const parts=[];if(x.cash)parts.push(money(x.cash));if(x.cards)parts.push(x.cards+' release card'+(x.cards>1?'s':''));x.props.forEach(i=>parts.push(BOARD[i].name));return parts.length?parts.join(', '):'nothing'}
+function renderSide(){
+ const now=Date.now(),cur=current(V),pause=isPaused();
+ const key=JSON.stringify([V.players.map(p=>[p.cash,p.out,p.jail,p.connected,p.bot,p.cards.length]),V.assets,V.trades.map(t=>t.id),V.log.length,V.log[0],V.chat.length,V.phase,V.turn,V.stage,actor(),pause,me,Object.entries(flashes).filter(([,f])=>f.until>now).map(([k,f])=>k+f.d)]);
+ if(key===sideKey)return;sideKey=key;
+ const logTop=$('logbox')?.scrollTop||0,chatVal=$('chatInput')?.value||'',chatFocus=document.activeElement?.id==='chatInput';
+ const ctl=humanActor(),canManage=ctl&&legalManage(ctl.id),canTrade=!pause&&V.stage==='game'&&TRADE_PHASES.includes(V.phase)&&tradeHumans().length&&live(V).length>1;
+ let h='<section class="panel"><h3>Players</h3>'+V.players.map(x=>playerCard(x,cur)).join('');
+ if(canManage||canTrade)h+='<div class="row">'+(canManage?'<button onclick="assetsUI()">🏠 Manage properties</button>':'')+(canTrade?'<button class="ghost" onclick="tradeUI()">⇄ Trade</button>':'')+'</div>';
+ const offers=V.trades.filter(t=>mode==='local'||t.from===me||t.to===me);
+ if(offers.length)h+='<h3 style="margin-top:12px">Trade offers</h3>'+offers.map(t=>{const a=player(V,t.from),b=player(V,t.to);return '<div class="trade"><b>'+E(a.token+' '+a.name)+' → '+E(b.token+' '+b.name)+'</b><div class="tiny">'+E(a.name)+' gives: '+E(describe(t.give))+'<br>'+E(b.name)+' gives: '+E(describe(t.take))+'</div><div class="row">'+
+  (controls(b.id)&&!pause?act('Accept','accept',{id:t.id},{as:b.id,cls:'small'})+act('Reject','reject',{id:t.id},{as:b.id,cls:'ghost small'})+'<button class="ghost small" onclick="tradeUI('+t.id+')">Counter</button>':'')+
+  (controls(a.id)&&!pause?act('Withdraw','cancel',{id:t.id},{as:a.id,cls:'ghost small'}):'')+(b.bot?'<span class="tiny muted">'+E(b.name)+' is considering…</span>':'')+'</div></div>'}).join('');
+ h+='</section><section class="panel"><h3>Activity</h3><div class="log" id="logbox">'+V.log.map(t=>'<div>'+E(t)+'</div>').join('')+'</div></section>';
+ if(mode!=='local')h+='<section class="panel"><h3>Table chat</h3><div class="log" id="chatbox">'+V.chat.slice(-20).map(c=>'<div><b>'+E(c.name)+':</b> '+E(c.text)+'</div>').join('')+'</div><form class="row" style="margin-top:8px" onsubmit="event.preventDefault();const v=$(\'chatInput\').value;if(v.trim()&&send(\'chat\',{text:v})!==false)$(\'chatInput\').value=\'\'"><input class="grow" id="chatInput" maxlength="180" placeholder="Message…"><button>Send</button></form></section>';
+ $('side').innerHTML=h;
+ if($('logbox'))$('logbox').scrollTop=logTop;
+ if($('chatbox'))$('chatbox').scrollTop=1e6;
+ if($('chatInput')){$('chatInput').value=chatVal;if(chatFocus)$('chatInput').focus()}
+ refreshModal()}
+
+/* ---- effects: sounds, cash flashes, turn alerts ---- */
+function effects(){
+ const old=prev;if(!old||old.stage!=='game'&&old.stage!=='finished')return;
+ const now=Date.now();let changed=false;
+ for(const p of V.players){const o=player(old,p.id);if(o&&o.cash!==p.cash){const f=flashes[p.id];flashes[p.id]={d:p.cash-o.cash+(f&&f.until>now?f.d:0),until:now+2200};changed=true}}
+ if(changed){clearTimeout(effects.timer);effects.timer=setTimeout(()=>{sideKey=null;if(V&&V.stage!=='lobby')renderSide()},2300)}
+ if(V.phase==='rolling'&&old.phase!=='rolling')SFX.dice();
+ const mine=V.players.filter(p=>controls(p.id));
+ for(const p of mine){const o=player(old,p.id);if(o&&p.cash>o.cash){SFX.cash();break}if(o&&p.cash<o.cash){SFX.pay();break}}
+ if(V.players.some(p=>{const o=player(old,p.id);return o&&p.jail===3&&o.jail!==3}))SFX.jail();
+ const cur=current(V),oc=current(old);
+ if(V.stage==='game'&&cur&&cur.id!==oc?.id&&controls(cur.id)){SFX.turn();if(document.hidden&&mode!=='local')document.title='● Your turn · Land Baron'}
+ if(V.stage==='finished'&&old.stage!=='finished')SFX.win()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.title='Land Baron'});
+
+/* ---- modals ---- */
+function openModal(html,id=null){const keep=modal===id&&id!==null?$('modalbody').scrollTop:0;modal=id;$('modalbody').innerHTML=html+'<div style="margin-top:16px"><button class="ghost" onclick="closeModal()">Close</button></div>';$('modal').classList.remove('hidden');$('modalbody').scrollTop=keep}
+function closeModal(){modal=null;$('modal').classList.add('hidden')}
+function refreshModal(){if($('modal').classList.contains('hidden')||!V||V.stage==='lobby')return;if(modal==='assets')assetsUI();else if(typeof modal==='number')inspect(modal);else if(typeof modal==='string'&&modal.startsWith('offer:'))offerUI(Number(modal.slice(6)))}
+const SPACE_INFO={go:'Collect $200 every time you pass or land here.',tax:'Pay the amount shown to the city.',fortune:'Draw a Fortune card and do what it says.',fund:'Draw a Community Fund card and do what it says.',jail:'Just visiting, unless you were sent here. Detained players roll for doubles, pay $50, or use a release card. After three missed rolls you pay $50 and move.',park:'A free resting spot. With the Parking jackpot rule, landing here wins every tax and fine paid so far.',gotojail:'Go straight to detention. You do not pass Gate of Dawn or collect $200.'};
+function inspect(i){
+ if(!V||V.stage==='lobby')return;
+ const b=BOARD[i],a=V.assets[i],owner=player(V,a.owner);let h;
+ if(ownable(b)){
+  h=deedMini(b,controls(actor())?actor():null)+'<p>Owner: <b>'+E(owner?owner.token+' '+owner.name:'The city (for sale)')+'</b>'+(owner?' · '+(a.m?'Mortgaged':b.type==='property'?(a.h===5?'Hotel':a.h+' house'+(a.h===1?'':'s')):'No buildings'):'')+'</p>'+
+   (owner&&!a.m?'<p>Rent right now: <b>'+(b.type==='utility'?(utilityCount(V,owner.id)===2?'10':'4')+'× the dice':money(calculateRent(V,i)))+'</b></p>':'')+
+   '<p class="muted tiny">Mortgage value '+money(b.mortgage)+' · redeem for '+money(Math.ceil(b.mortgage*1.1))+(b.type==='property'?' · buildings sell back for '+money(b.houseCost/2)+' each':'')+'</p>'+propertyActions(i)}
+ else h='<h2>'+E(b.icon+' '+b.name)+'</h2><p>'+E(b.type==='tax'?'Pay '+money(b.price)+' to the city.':SPACE_INFO[b.type]||'')+'</p>';
+ openModal(h,i)}
+function propertyActions(i){
+ const b=BOARD[i],a=V.assets[i],id=actor(),p=player(V,id);
+ if(!p||!controls(id)||a.owner!==id||!legalManage(id))return '';
+ const free=current(V)?.id===id&&['roll','end'].includes(V.phase),cost=Math.ceil(b.mortgage*1.1);
+ const btns=(free&&canBuild(V,id,i)?act((a.h===4?'Build hotel':'Build house')+' −'+money(b.houseCost),'build',{i},{cls:'small'}):'')+(canSell(V,id,i)?act('Sell building +'+money(b.houseCost/2),'sell',{i},{cls:'ghost small'}):'')+(canMortgage(V,id,i)?act('Mortgage +'+money(b.mortgage),'mortgage',{i},{cls:'ghost small'}):'')+(free&&a.m?act('Redeem −'+money(cost),'unmortgage',{i},{cls:'small',disabled:p.cash<cost}):'');
+ return btns?'<div class="row">'+btns+'</div>':''}
+function deedRow(b){const a=V.assets[b.id];return '<div class="mrow"><a href="#" class="mname" onclick="inspect('+b.id+');return false">'+E(b.name)+'</a><span class="muted tiny grow">'+(a.m?'Mortgaged':(b.type==='property'?(a.h===5?'🏨 hotel':a.h?'🏠 ×'+a.h:'no buildings')+' · ':'')+'rent '+(b.type==='utility'?'dice-based':money(calculateRent(V,b.id))))+'</span>'+propertyActions(b.id)+'</div>'}
+function assetsUI(){
+ if(!V||V.stage!=='game')return;
+ const p=player(V,actor());if(!p||!controls(p.id)){closeModal();return}
+ const mine=owned(V,p.id),legal=legalManage(p.id),free=legal&&current(V)?.id===p.id&&['roll','end'].includes(V.phase);
+ let h='<h2>'+E(p.token+' '+p.name)+' · properties</h2><p>Cash <b>'+money(p.cash)+'</b>'+(V.phase==='debt'&&V.debt?.from===p.id?' · owes <b>'+money(V.debt.n)+'</b>':'')+'</p>';
+ if(!legal)h+='<p class="notice">You can build, sell and mortgage on your own turn.</p>';
+ if(!mine.length)h+='<p class="muted">No deeds yet. Land on an unowned space to buy it.</p>';
+ GROUP_IDS.forEach((ids,g)=>{
+  const have=ids.filter(i=>V.assets[i].owner===p.id);if(!have.length)return;
+  const full=have.length===ids.length,canSet=free&&ids.some(i=>canBuild(V,p.id,i));
+  h+='<div class="setgroup" style="--group:'+GROUPS[g]+'"><div class="row"><b class="grow">'+GROUP_NAMES[g]+' set · '+(full?'★ complete':have.length+' of '+ids.length+' (own them all to build)')+'</b>'+(canSet?act('🏠 Build on whole set','buildset',{g},{cls:'small'}):'')+'</div>'+have.map(i=>deedRow(BOARD[i])).join('')+'</div>'});
+ const other=mine.filter(b=>b.type!=='property');
+ if(other.length)h+='<div class="setgroup" style="--group:#a8c3be"><b>Terminals &amp; utilities</b>'+other.map(deedRow).join('')+'</div>';
+ openModal(h,'assets')}
+function tradeUI(counter=null,from=null,partner=null){
+ if(!V||V.stage!=='game')return;
+ const o=V.trades.find(t=>t.id===counter),humans=tradeHumans();if(!humans.length)return;
+ from=o?o.to:from&&humans.some(h=>h.id===from)?from:humanActor()&&controls(humanActor().id)?humanActor().id:humans[0].id;
+ const people=live(V).filter(p=>p.id!==from);
+ partner=o?o.from:partner&&people.some(p=>p.id===partner)?partner:people[0]?.id;if(!partner)return;
+ tradeDraft={counter:o?o.id:null,from,partner};
+ const give=o?.take||{cash:0,cards:0,props:[]},take=o?.give||{cash:0,cards:0,props:[]};
+ const column=(who,prefix,v)=>{const p=player(V,who),deeds=owned(V,who).filter(b=>transferable(V,who,b.id));return '<div><h3>'+E(p.token+' '+p.name)+' gives</h3><label>Cash <input id="'+prefix+'Cash" type="number" min="0" max="'+p.cash+'" step="10" value="'+v.cash+'"> <span class="tiny muted">of '+money(p.cash)+'</span></label>'+(p.cards.length?'<label>Release cards <input id="'+prefix+'Cards" type="number" min="0" max="'+p.cards.length+'" value="'+v.cards+'"></label>':'<input id="'+prefix+'Cards" type="hidden" value="0">')+(deeds.length?deeds.map(b=>'<label><input type="checkbox" name="'+prefix+'" value="'+b.id+'"'+(v.props.includes(b.id)?' checked':'')+'> <i class="swatch" style="--c:'+(GROUPS[b.group]||'#a8c3be')+'"></i> '+E(b.name)+(V.assets[b.id].m?' <span class="tiny muted">(mortgaged)</span>':'')+'</label>').join(''):'<p class="tiny muted">No tradable deeds.</p>')+'</div>'};
+ const pb=player(V,partner);
+ openModal('<h2>'+(o?'Counteroffer':'Propose a trade')+'</h2><div class="row">'+(mode==='local'&&!o&&humans.length>1?'<label>From <select onchange="tradeUI(null,this.value,tradeDraft.partner)">'+humans.map(p=>'<option value="'+E(p.id)+'"'+(p.id===from?' selected':'')+'>'+E(p.token+' '+p.name)+'</option>').join('')+'</select></label>':'')+'<label>Trade with <select onchange="tradeUI(null,tradeDraft.from,this.value)"'+(o?' disabled':'')+'>'+people.map(p=>'<option value="'+E(p.id)+'"'+(p.id===partner?' selected':'')+'>'+E(p.token+' '+p.name+(p.bot?' (computer)':''))+'</option>').join('')+'</select></label></div><div class="cols">'+column(from,'give',give)+column(partner,'take',take)+'</div><p class="tiny muted">Deeds in a set with buildings cannot be traded. '+(pb.bot?E(pb.name)+' answers in a moment and will not hand you a full set cheaply.':'')+'</p><button onclick="submitTrade()">Send offer</button>','trade')}
+function submitTrade(){
+ const read=prefix=>({cash:Math.max(0,Math.round(Number($(prefix+'Cash').value)||0)),cards:Math.max(0,Math.round(Number($(prefix+'Cards').value)||0)),props:[...document.querySelectorAll('input[name='+prefix+']:checked')].map(x=>Number(x.value))});
+ const d=tradeDraft,ok=send('trade',{to:d.partner,counter:d.counter,give:read('give'),take:read('take')},d.from);
+ if(ok===false)return;closeModal();
+ if(mode==='local'&&controls(d.partner)){const t=[...V.trades].reverse().find(x=>x.from===d.from&&x.to===d.partner);if(t)offerUI(t.id)}}
+function offerUI(id){
+ const t=V.trades.find(x=>x.id===id);if(!t){closeModal();return}
+ const a=player(V,t.from),b=player(V,t.to),list=x=>'<ul class="offerlist">'+(x.cash?'<li>'+money(x.cash)+'</li>':'')+(x.cards?'<li>'+x.cards+' release card'+(x.cards>1?'s':'')+'</li>':'')+x.props.map(i=>'<li><i class="swatch" style="--c:'+(GROUPS[BOARD[i].group]||'#a8c3be')+'"></i> '+E(BOARD[i].name)+'</li>').join('')+(!x.cash&&!x.cards&&!x.props.length?'<li class="muted">nothing</li>':'')+'</ul>';
+ openModal('<h2>Trade offer</h2>'+(mode==='local'?'<p class="notice">Pass the device to <b>'+E(b.token+' '+b.name)+'</b>.</p>':'')+'<div class="cols"><div><h3>'+E(a.name)+' gives</h3>'+list(t.give)+'</div><div><h3>'+E(b.name)+' gives</h3>'+list(t.take)+'</div></div><div class="row" style="margin-top:12px">'+act('Accept','accept',{id},{as:b.id,close:1})+act('Reject','reject',{id},{as:b.id,cls:'ghost',close:1})+'<button class="ghost" onclick="tradeUI('+id+')">Counter</button></div>','offer:'+id)}
+function standings(){
+ const ranked=[...V.players].sort((p,q)=>Number(p.out)-Number(q.out)||net(V,q)-net(V,p));
+ openModal('<h2>🏆 Final standings</h2>'+ranked.map((p,i)=>'<div class="player row" style="--c:'+p.color+'"><b>'+(i+1)+'. '+p.token+' '+E(p.name)+'</b><span class="grow muted">'+(p.id===V.winner?'Winner':p.out?'Bankrupt':'Survived')+'</span><b>'+money(net(V,p))+'</b></div>').join('')+'<p class="muted tiny">Net worth = cash + deed value (half if mortgaged) + building cost.</p><button onclick="goHome()">New game</button>','standings')}
+function rulesUI(){openModal('<h2>How to play</h2><ul class="rules">'+[
+ '<b>Goal:</b> be the last player who is not bankrupt (or the richest when a time limit runs out).',
+ '<b>Your turn:</b> roll two dice and move. Doubles let you roll again; three doubles in a row send you to detention.',
+ '<b>Unowned deed:</b> buy it at the list price, or it goes to an auction where everyone can bid (from $10). Pass to drop out of an auction.',
+ '<b>Owned deed:</b> pay the owner rent. Owning a whole color set doubles the rent on its empty lots and lets you build.',
+ '<b>Building:</b> build evenly across a set: one house on each before a second on any. Four houses turn into a hotel. The bank has only 32 houses and 12 hotels.',
+ '<b>Terminals:</b> $25 / $50 / $100 / $200 when the owner has 1–4. <b>Utilities:</b> 4× the dice, or 10× if one player owns both.',
+ '<b>Cards:</b> land on ✧ Fortune or ✦ Community Fund to draw a card.',
+ '<b>Detention:</b> roll doubles, pay $50, or use a release card. After three missed rolls you pay $50 and move. You still collect rent while detained.',
+ '<b>Short on cash?</b> Mortgage deeds for half their price (redeem for +10%) or sell buildings back for half. <b>Auto-raise</b> does it for you. You are bankrupt only when even selling everything cannot cover a debt; your assets then go to whoever you owe.',
+ '<b>Gate of Dawn:</b> collect $200 every time you pass it.',
+ '<b>Trading:</b> swap deeds, cash and release cards with anyone at any time between moves.',
+ '<b>Shortcuts:</b> <kbd>Space</kbd> or <kbd>Enter</kbd> rolls, confirms a card and ends your turn. <kbd>B</kbd> buys, <kbd>A</kbd> sends a deed to auction.'].map(x=>'<li>'+x+'</li>').join('')+'</ul>','rules')}
+
+/* ---- navigation ---- */
+function leave(){
+ if(V?.stage==='game')ask(mode==='client'?'Leave this room? You can rejoin later with the same name.':'Leave this game? It is autosaved, so you can continue it from the home screen.','Leave game',goHome);
+ else goHome()}
+function goHome(){
+ autosave(true);clearTimeout(saveTimer);
+ try{peer?.destroy()}catch{}
+ peer=null;hostConn=null;links.clear();S=null;V=null;mode='';me=null;hostLost=false;document.title='Land Baron';
+ resetView();show('home');refreshHome();renderTop()}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeModal();return}
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,select,textarea,#center'))return;
+ if(!$('modal').classList.contains('hidden')||$('game').classList.contains('hidden'))return;
+ const k=e.key===' '||e.key==='Enter'?'[data-primary]':'[data-key="'+e.key.toLowerCase()+'"]';
+ const b=document.querySelector('#center '+k+':not(:disabled)');
+ if(b){e.preventDefault();e.target.blur?.();b.click()}});
+
+/* ================= START ================= */
+$('token').innerHTML=tokenOptions(TOKENS[0]);$('color').innerHTML=colorOptions(COLORS[0]);
+try{const pr=JSON.parse(localStorage.getItem('landbaron:profile')||'null');if(pr){$('name').value=pr.name||'';if(TOKENS.includes(pr.token))$('token').value=pr.token;if(COLORS.includes(pr.color))$('color').value=pr.color}}catch{}
+{const r=(new URLSearchParams(location.search).get('room')||'').slice(0,6).toUpperCase();if(r){$('room').value=r;notify('Enter your name and press Join to enter room '+r+'.')}}
+if(FRAMED){document.querySelectorAll('.online').forEach(el=>el.classList.add('hidden'));$('netNote').textContent='Online play is not available in this embedded view. Play vs computer and pass & play work fully.'}
+refreshHome();renderTop();
+// Keep a game on this device through a page reload in viewers that offer claude.hot.
+try{window.claude?.hot?.snapshot?.(()=>S&&mode==='local'&&S.stage==='game'?snapshot():{});window.claude?.hot?.ready?.(d=>{if(d?.format&&d.state&&!S){try{restore(d,true)}catch{}}})}catch{}
+let last=performance.now(),since=0;
+// Fixed 110ms simulation steps, so a host tab that the browser throttles in the background still runs at full speed.
+setInterval(()=>{
+ const now=performance.now();let dt=Math.min(now-last,6000);last=now;
+ if(!S||!['host','local'].includes(mode))return;
+ since+=dt;
+ let moved=false,acted=false;
+ while(dt>0){const step=Math.min(dt,110);moved=tick(S,step)||moved;acted=botStep(S,step)||acted;dt-=step}
+ if(moved||acted||(S.stage==='game'&&since>=1000)){since=0;broadcast()}
+ else if(V&&V.auction&&S.auction){V.auction.left=S.auction.left;updateClock()}},110);
+</script>
+</body>
+</html>
